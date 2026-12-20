@@ -2873,3 +2873,11 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 body.pc-cb,body.pc-cb *{cursor:url(assets/cursor/cb-ink.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important}
 body.pc-cb .pc-hero,body.pc-cb .pc-hero *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
 html.dark body.pc-cb,html.dark body.pc-cb *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
+
+/* CreditBase before / after, side by side */
+.cs-sec>.cb-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.cb-ba .cs-fig{margin:0}
+.cb-ba img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line),0 18px 40px -24px rgba(0,0,0,.6)}
+.cb-ba-tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#2a211c;color:#efe7df}
+.cb-ba-tag.is-after{background:#4fc38a;color:#0b2a1d}
+@media (max-width:640px){.cs-sec>.cb-ba{grid-template-columns:1fr;gap:28px}}
