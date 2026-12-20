@@ -2868,3 +2868,8 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
   .ac-off.is-on{--lift:28px}
   .arch-stage.hit:not(.is-closed) .ac-pv{pointer-events:auto!important}
 }
+
+/* CreditBase page cursors */
+body.pc-cb,body.pc-cb *{cursor:url(assets/cursor/cb-ink.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important}
+body.pc-cb .pc-hero,body.pc-cb .pc-hero *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
+html.dark body.pc-cb,html.dark body.pc-cb *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
