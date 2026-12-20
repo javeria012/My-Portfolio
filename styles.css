@@ -2842,3 +2842,6 @@ html.pc-arrive body::after{content:"";position:fixed;inset:0;z-index:9999;pointe
   .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-face::before{opacity:.45}
   .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-slab{opacity:.55}
 }
+/* "CS grad · NUST" badge: solid like the other hero badges, and above the photo frame (it overlaps it on phones) */
+html.dark .stk-edu{background:#1f1915;box-shadow:inset 0 0 0 1px var(--line),0 12px 24px -12px rgba(0,0,0,.7);z-index:3}
+html.dark .stk-edu span{color:rgba(239,231,223,.72)}
