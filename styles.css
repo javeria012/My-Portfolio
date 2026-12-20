@@ -2845,3 +2845,6 @@ html.pc-arrive body::after{content:"";position:fixed;inset:0;z-index:9999;pointe
 /* "CS grad · NUST" badge: solid like the other hero badges, and above the photo frame (it overlaps it on phones) */
 html.dark .stk-edu{background:#1f1915;box-shadow:inset 0 0 0 1px var(--line),0 12px 24px -12px rgba(0,0,0,.7);z-index:3}
 html.dark .stk-edu span{color:rgba(239,231,223,.72)}
+/* tech stack: 9 tools in one line */
+@media (min-width:1101px){.tstack{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:10px!important}.tstack li{padding:16px 13px!important}}
+@media (min-width:1101px){.tstack{gap:8px!important}.tstack li{padding:16px 10px!important;min-width:0}.tstack b{font-size:14px!important;white-space:nowrap}}
