@@ -254,11 +254,14 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
     var view = arch.querySelector('.arch-view');
     if (view) view.classList.remove('on');
   }
+  var touchedAt = 0;
+  arch.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') touchedAt = performance.now(); }, true);
   arch.querySelectorAll('.ac').forEach(function (c) {
-    c.addEventListener('mouseenter', function () { show(c); });
-    c.addEventListener('focus', function () { show(c); });
-    c.addEventListener('mouseleave', hide);
-    c.addEventListener('blur', hide);
+    // real mouse only: on phones a tap fakes a hover first, and changing the page then makes Safari drop the tap
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(c); });
+    c.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    c.addEventListener('focus', function () { if (!touchedAt || performance.now() - touchedAt > 800) show(c); });
+    c.addEventListener('blur', function () { if (!touchedAt || performance.now() - touchedAt > 800) hide(); });
   });
 
   // Phones: the box is shown smaller, so a first tap previews a card (details below the box)
@@ -286,6 +289,8 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
     amCard.querySelector('.am-off').textContent = nda ? 'Under NDA \u00b7 can\u2019t be opened' : off ? 'Case study on the way' : '';
     amCard.hidden = false; mob.classList.add('has-pick');
     amCard.classList.remove('swap'); void amCard.offsetWidth; amCard.classList.add('swap');
+    var r = amCard.getBoundingClientRect();
+    if (r.bottom > innerHeight - 12) window.scrollBy({ top: r.bottom - innerHeight + 24, behavior: reduce ? 'auto' : 'smooth' });
   }
   arch.querySelectorAll('.ac').forEach(function (c) {
     c.addEventListener('click', function (e) {
@@ -395,7 +400,8 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
   if (lock) lock.addEventListener('click', function (e) { e.stopPropagation(); open(); });
   stage.querySelector('.arch-scene').addEventListener('click', function (e) {
     if (stage.classList.contains('is-closed')) { open(); return; }
-    if (e.target.closest('.ab-lid')) close();
+    // phones: the box is small, so a tap that misses a card must not shut the lid
+    if (e.target.closest('.ab-lid') && !window.matchMedia('(max-width: 860px), (hover: none)').matches) close();
   });
   stage.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();

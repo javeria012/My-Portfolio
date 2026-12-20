@@ -2834,3 +2834,11 @@ html.pc-arrive body::after{content:"";position:fixed;inset:0;z-index:9999;pointe
   .arch-mob{transition:margin-top .9s cubic-bezier(.65,0,.25,1)}
   .arch:has(.arch-stage.is-closed) .arch-mob{margin-top:-110px}
 }
+/* phones: no grey tap flash or double-tap zoom on the box, and hover looks only follow the tapped card */
+.arch-stage,.arch-stage *{-webkit-tap-highlight-color:transparent}
+.arch-stage{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (hover:none){
+  .ac.is-on .ac-pv{opacity:1;transform:none;transition-delay:0s}
+  .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-face::before{opacity:.45}
+  .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-slab{opacity:.55}
+}
