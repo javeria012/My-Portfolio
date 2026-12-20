@@ -2863,3 +2863,8 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
   .arch-stage.hit:not(.is-closed) .ac{pointer-events:auto!important}
   .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-face{filter:brightness(.62)}
 }
+@media (hover:none){
+  .ac.is-on{--lift:44px}
+  .ac-off.is-on{--lift:28px}
+  .arch-stage.hit:not(.is-closed) .ac-pv{pointer-events:auto!important}
+}
