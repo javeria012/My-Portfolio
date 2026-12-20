@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261221a2">
+  <link rel="stylesheet" href="styles.css?v=20261221a3">
   <script>try{if(!sessionStorage.getItem('entered'))document.documentElement.classList.add('needs-enter')}catch(e){}</script>
 </head>
 <body class="about-page">
@@ -69,6 +69,10 @@
         </ol>
 
         <div class="wf-side">
+          <div class="wf-head"><p class="wf-k">Step <b>01</b> of 09</p><h3 class="wf-h">Understand the Brief</h3><p class="wf-d"></p></div>
+          <div class="wf-frame">
+          <button class="wf-arr wf-arr-l" type="button" aria-label="Previous step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="wf-arr wf-arr-r" type="button" aria-label="Next step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           <div class="wf-stage" tabindex="0" aria-label="Workflow preview. Use the left and right arrow keys to move between steps.">
             <div class="wf-rail" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i></div>
             <span class="wf-done" aria-hidden="true">&#10003; You&rsquo;ve seen my whole workflow</span>
@@ -254,6 +258,7 @@
 
             </div>
           </div>
+          </div>
           <p class="wf-cap" aria-hidden="true"></p>
           <div class="wf-ctl">
             <button class="wf-btn wf-prev" type="button" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -340,7 +345,7 @@
   </footer>
 
 
-  <script src="main.js?v=20261221a2"></script>
+  <script src="main.js?v=20261221a3"></script>
   <script>
     // My workflow: step-by-step, fully user controlled, with sound
     (() => {
@@ -361,7 +366,7 @@
       let ctx = null, out = null, on = true, unlocked = false;
       try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
       document.addEventListener('sfxchange', e => { on = e.detail; });
-      const ac = () => { if (!ctx) { ctx = window.sfxCtx ? window.sfxCtx() : new AC(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+      const ac = () => { if (!ctx) { ctx = window.sfxCtx ? window.sfxCtx() : new AC(); out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
       const ok = () => on && unlocked && AC;
       function tone(f, t, peak, a, d, type = 'sine', f2) {
         const c = ac(), o = c.createOscillator(), g = c.createGain();
@@ -403,7 +408,7 @@
         pane.classList.remove('is-on'); void pane.offsetWidth; pane.classList.add('is-on');
         let end = 0;
         items.forEach(el => {
-          const ms = reduce ? 0 : ((parseFloat(el.style.getPropertyValue('--d')) || 0) * .32 + .15) * 1000;
+          const ms = reduce ? 0 : ((parseFloat(el.style.getPropertyValue('--d')) || 0) * .32 + .65) * 1000;
           end = Math.max(end, ms);
           if (!reduce) timers.push(setTimeout(() => sfx[kind(el)](), ms + 60));
         });
@@ -420,6 +425,13 @@
         rail.forEach((r, k) => { r.classList.toggle('on', k === i); r.classList.toggle('seen', seen.has(k)); });
         const ol = tabs[0].closest('ol'); wf.style.setProperty('--line', Math.max(0, tabs[i].getBoundingClientRect().top - ol.getBoundingClientRect().top - 22 + 14) + 'px');
         cap.textContent = tabs[i].querySelector('.wf-tx span').textContent;
+        const head = wf.querySelector('.wf-head');
+        head.querySelector('.wf-k b').textContent = String(i + 1).padStart(2, '0');
+        head.querySelector('.wf-h').textContent = title(i).replace(/\S+/g, (w, k, all) => (k && !/^(a|an|the|and|but|or|nor|for|so|yet|as|at|by|in|of|on|to|up|via|with|from|into|per|vs)$/.test(w) || !k) ? w[0].toUpperCase() + w.slice(1) : w);
+        head.querySelector('.wf-d').textContent = cap.textContent;
+        head.classList.remove('in'); void head.offsetWidth; head.classList.add('in');
+        wf.querySelector('.wf-arr-l').classList.toggle('is-off', i === 0);
+        wf.querySelector('.wf-arr-r').setAttribute('aria-label', i === N - 1 ? (finished ? 'Start again' : 'Next step') : 'Next step: ' + title(i + 1));
         count.textContent = String(i + 1).padStart(2, '0');
         seenEl.textContent = seen.size === N ? 'All steps seen' : `${seen.size} of ${N} seen`;
         wf.classList.toggle('is-first', i === 0);
@@ -454,6 +466,8 @@
       rail.forEach((r, k) => r.addEventListener('click', e => { e.stopPropagation(); go(k); }));
       nextBtn.addEventListener('click', () => go(cur + 1));
       wf.querySelector('.wf-prev').addEventListener('click', () => go(cur - 1));
+      wf.querySelector('.wf-arr-l').addEventListener('click', () => go(cur - 1));
+      wf.querySelector('.wf-arr-r').addEventListener('click', () => go(cur + 1));
       wf.querySelector('.wf-replay').addEventListener('click', () => { sfx.step(cur, 1); play(panes[cur]); });
       stage.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
