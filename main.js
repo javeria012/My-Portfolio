@@ -565,3 +565,47 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
     if (document.hidden) breeze.gain.setTargetAtTime(0, ctx.currentTime, .05); else if (ctx.state !== 'running') ctx.resume();
   });
 })();
+
+// ---------------------------------------------------------------------
+// Loader: first page of a visit. Shows load progress, then asks
+// "Enter with sound" / "Enter quietly". That click is what lets the browser play sound.
+// ---------------------------------------------------------------------
+(function () {
+  var ld = document.querySelector('.ld');
+  if (!ld) return;
+  if (!document.documentElement.classList.contains('needs-enter')) { ld.remove(); return; }
+  var bar = ld.querySelector('.ld-prog i'), pct = ld.querySelector('.ld-prog span');
+  var t0 = performance.now(), MIN = 1900, shown = 0, loaded = document.readyState === 'complete';
+  window.addEventListener('load', function () { loaded = true; });
+  function real() {
+    var imgs = [].slice.call(document.images), done = imgs.filter(function (i) { return i.complete; }).length;
+    return loaded ? 1 : imgs.length ? done / imgs.length * .9 : .5;
+  }
+  (function tick() {
+    var el = performance.now() - t0, target = Math.min(real(), el / MIN);
+    if (el > 6000) target = 1;                       // never keep people waiting
+    shown += (target - shown) * .12; if (target === 1 && shown > .985) shown = 1;
+    bar.style.setProperty('--p', shown); pct.textContent = Math.round(shown * 100) + '%';
+    if (shown < 1) requestAnimationFrame(tick);
+    else setTimeout(function () { ld.classList.add('is-ready'); ld.querySelector('.ld-sound').focus({ preventScroll: true }); }, 250);
+  })();
+  function chime() {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var c = new AC(), t = c.currentTime + .03;
+    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) {
+      var o = c.createOscillator(), g = c.createGain(), tt = t + k * .09;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime(.06, tt + .015); g.gain.exponentialRampToValueAtTime(.0001, tt + 1.3);
+      o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + 1.4);
+    });
+  }
+  function enter(withSound) {
+    try { sessionStorage.setItem('entered', '1'); localStorage.setItem('boxSound', withSound ? 'on' : 'off'); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('sfxchange', { detail: withSound }));
+    if (withSound) chime();
+    ld.classList.add('is-out');
+    setTimeout(function () { document.documentElement.classList.remove('needs-enter'); ld.remove(); }, 950);
+  }
+  ld.querySelector('.ld-sound').addEventListener('click', function () { enter(true); });
+  ld.querySelector('.ld-quiet').addEventListener('click', function () { enter(false); });
+})();
