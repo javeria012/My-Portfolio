@@ -1,3 +1,43 @@
+// ---------------------------------------------------------------------
+// One shared sound engine for the whole site. Phones (iPhone especially) only allow sound that
+// starts inside a tap, limit how many sound engines a page may have, and mute web sound while the
+// ring/silent switch is on. So: one engine, woken on every tap, and told it's "playback" audio.
+// ---------------------------------------------------------------------
+(function () {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  var ctx = null, keep = null;
+  var iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function isOn() { try { return localStorage.getItem('boxSound') !== 'off'; } catch (e) { return true; } }
+  function session(on) { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) {} }
+  window.sfxCtx = function () {
+    if (!ctx) ctx = new AC();
+    if (ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  };
+  // older iPhones (no audioSession): a silent looping <audio> moves the page to "media" audio,
+  // which plays even with the silent switch on
+  function silentLoop() {
+    if (keep) return keep;
+    var n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    keep = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
+    keep.loop = true; keep.setAttribute('playsinline', ''); keep.setAttribute('x-webkit-airplay', 'deny');
+    return keep;
+  }
+  function wake() {
+    if (!isOn()) return;
+    session(true);
+    var c = window.sfxCtx();
+    try { var s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {}
+    if (iOS && !navigator.audioSession) { var a = silentLoop(); if (a.paused) a.play().catch(function () {}); }
+  }
+  ['touchend', 'pointerup', 'click', 'keydown'].forEach(function (t) { document.addEventListener(t, wake, { capture: true, passive: true }); });
+  document.addEventListener('sfxchange', function (e) { if (e.detail) wake(); else { session(false); if (keep) keep.pause(); } });
+  window.addEventListener('pageshow', function () { if (ctx && ctx.state !== 'running') { try { ctx.resume(); } catch (e) {} } });
+})();
+
 // Signature logo writes itself only on the first page of a visit, then stays put
 try { if (sessionStorage.getItem('sigDone')) document.documentElement.classList.add('sig-seen'); else sessionStorage.setItem('sigDone', '1'); } catch (e) {}
 
@@ -221,6 +261,44 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
     c.addEventListener('blur', hide);
   });
 
+  // Phones: the box is shown smaller, so a first tap previews a card (details below the box)
+  // and a second tap on the same card opens it
+  var stageEl = arch.querySelector('.arch-stage');
+  function fit() {
+    if (!stageEl) return;
+    if (window.matchMedia('(max-width: 860px)').matches) stageEl.style.setProperty('--as', Math.min(.86, (document.documentElement.clientWidth - 8) / 720).toFixed(3));
+    else stageEl.style.removeProperty('--as');
+  }
+  fit(); window.addEventListener('resize', fit);
+  var small = window.matchMedia('(max-width: 860px), (hover: none)');
+  var mob = arch.querySelector('.arch-mob'), amCard = mob && mob.querySelector('.am-card');
+  function pick(card) {
+    arch.querySelectorAll('.ac.is-on').forEach(function (o) { if (o !== card) o.classList.remove('is-on'); });
+    card.classList.add('is-on');
+    show(card);
+    if (!amCard) return;
+    var off = card.classList.contains('ac-off'), nda = card.classList.contains('ac-nda'), go = amCard.querySelector('.am-go');
+    amCard.style.setProperty('--pc', card.style.getPropertyValue('--pc'));
+    amCard.querySelector('.am-n').textContent = card.dataset.n;
+    amCard.querySelector('.am-name').textContent = card.dataset.name;
+    amCard.querySelector('.am-t').textContent = (off && !nda) ? 'Case study coming soon' : card.dataset.title;
+    go.hidden = off; if (!off) { go.href = card.getAttribute('href'); go.firstChild.textContent = card.getAttribute('href') === 'index.html' ? 'Back to the top ' : 'Open case study '; }
+    amCard.querySelector('.am-off').textContent = nda ? 'Under NDA \u00b7 can\u2019t be opened' : off ? 'Case study on the way' : '';
+    amCard.hidden = false; mob.classList.add('has-pick');
+    amCard.classList.remove('swap'); void amCard.offsetWidth; amCard.classList.add('swap');
+  }
+  arch.querySelectorAll('.ac').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (!small.matches || c.classList.contains('is-on')) return;   // second tap: let it open as usual
+      e.preventDefault(); e.stopImmediatePropagation();
+      pick(c);
+    });
+  });
+  if (amCard) amCard.querySelector('.am-go').addEventListener('click', function (e) {
+    var on = arch.querySelector('.ac.is-on');
+    if (on && on.tagName === 'A') { e.preventDefault(); on.click(); }
+  });
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   arch.querySelectorAll('a.ac, a.al').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -346,7 +424,7 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
   try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
 
   function audio() {
-    if (!ctx) { ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination); }
+    if (!ctx) { ctx = window.sfxCtx(); master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination); }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
@@ -436,7 +514,7 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
   var ctx = null, out = null, on = true;
   try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
   function audio() {
-    if (!ctx) { ctx = new AC(); out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination); }
+    if (!ctx) { ctx = window.sfxCtx(); out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination); }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
@@ -499,7 +577,7 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
     var AC = window.AudioContext || window.webkitAudioContext, on = true;
     try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
     if (!AC || !on) return;
-    var x = no.ctx || (no.ctx = new AC()); if (x.state === 'suspended') x.resume();
+    var x = window.sfxCtx(); if (x.state === 'suspended') x.resume();
     var t = x.currentTime, o = x.createOscillator(), g = x.createGain();
     o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(110, t + .16);
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
@@ -523,7 +601,7 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
   var notes = [392, 440, 523.25, 587.33, 659.25, 783.99, 880];   // G major pentatonic, always in tune together
   function start() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
-    ctx = new AC(); out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
+    ctx = window.sfxCtx(); out = ctx.createGain(); out.gain.value = 1; out.connect(ctx.destination);
     // looping soft noise -> low-pass = gentle air
     var len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), b = 0;
     for (var i = 0; i < len; i++) { b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = b * 3.5; }   // brown-ish noise, no hiss
@@ -592,7 +670,7 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
   })();
   function chime() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    var c = new AC(), t = c.currentTime + .03;
+    var c = window.sfxCtx(), t = c.currentTime + .03;
     [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) {
       var o = c.createOscillator(), g = c.createGain(), tt = t + k * .09;
       o.type = 'sine'; o.frequency.value = f;

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220c2">
+  <link rel="stylesheet" href="styles.css?v=20261220d1">
   <script>try{if(!sessionStorage.getItem('entered'))document.documentElement.classList.add('needs-enter')}catch(e){}</script>
 </head>
 <body class="about-page">
@@ -336,7 +336,7 @@
   </footer>
 
 
-  <script src="main.js?v=20261220c2"></script>
+  <script src="main.js?v=20261220d1"></script>
   <script>
     // My workflow: step-by-step, fully user controlled, with sound
     (() => {
@@ -357,7 +357,7 @@
       let ctx = null, out = null, on = true, unlocked = false;
       try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
       document.addEventListener('sfxchange', e => { on = e.detail; });
-      const ac = () => { if (!ctx) { ctx = new AC(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+      const ac = () => { if (!ctx) { ctx = window.sfxCtx ? window.sfxCtx() : new AC(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
       const ok = () => on && unlocked && AC;
       function tone(f, t, peak, a, d, type = 'sine', f2) {
         const c = ac(), o = c.createOscillator(), g = c.createGain();
