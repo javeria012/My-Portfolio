@@ -2840,7 +2840,6 @@ html.pc-arrive body::after{content:"";position:fixed;inset:0;z-index:9999;pointe
 @media (hover:none){
   .ac.is-on .ac-pv{opacity:1;transform:none;transition-delay:0s}
   .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-face::before{opacity:.45}
-  .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-slab{opacity:.55}
 }
 /* "CS grad · NUST" badge: solid like the other hero badges, and above the photo frame (it overlaps it on phones) */
 html.dark .stk-edu{background:#1f1915;box-shadow:inset 0 0 0 1px var(--line),0 12px 24px -12px rgba(0,0,0,.7);z-index:3}
@@ -2850,3 +2849,5 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 @media (min-width:1101px){.tstack{gap:8px!important}.tstack li{padding:16px 10px!important;min-width:0}.tstack b{font-size:14px!important;white-space:nowrap}}
 /* tech stack: 8 tools in one line */
 @media (min-width:1101px){.tstack{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important}.tstack li{padding:16px 12px!important}}
+/* touch screens: never fade the cards' 3D edge layers; Safari then draws the cards as flat slabs */
+@media (hover:none){.ac-slab,.arch-iso .ac .ac-slab{opacity:1!important}}

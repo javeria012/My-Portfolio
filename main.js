@@ -299,6 +299,20 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
       pick(c);
     });
   });
+  // Touch: handle the tap ourselves. Otherwise iPhone Safari first fakes a mouse hover (which lights a card
+  // without selecting it) and may swallow the tap. A real scroll (finger moved) is left alone.
+  arch.querySelectorAll('.ac').forEach(function (c) {
+    var sx = 0, sy = 0, st = 0;
+    c.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, { passive: true });
+    c.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      if (e.touches.length || Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10 || Date.now() - st > 700) return;
+      if (arch.querySelector('.arch-stage.is-closed')) return;
+      e.preventDefault();                                   // no fake hover, no delayed click
+      if (c.classList.contains('is-on')) c.click();         // second tap: open (or the NDA shake)
+      else pick(c);
+    }, { passive: false });
+  });
   if (amCard) amCard.querySelector('.am-go').addEventListener('click', function (e) {
     var on = arch.querySelector('.ac.is-on');
     if (on && on.tagName === 'A') { e.preventDefault(); on.click(); }
