@@ -2848,3 +2848,5 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 /* tech stack: 9 tools in one line */
 @media (min-width:1101px){.tstack{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:10px!important}.tstack li{padding:16px 13px!important}}
 @media (min-width:1101px){.tstack{gap:8px!important}.tstack li{padding:16px 10px!important;min-width:0}.tstack b{font-size:14px!important;white-space:nowrap}}
+/* tech stack: 8 tools in one line */
+@media (min-width:1101px){.tstack{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important}.tstack li{padding:16px 12px!important}}
