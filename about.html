@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Javeria Syed</title>
+  <meta name="claude:search" content="About page of a product designer's portfolio: intro with framed photo and 3D objects, a stacked-folder 'How I work' process, tech stack tiles and a pinboard of 2026 highlight photos.">
+  <meta name="description" content="About Javeria Syed, a product designer (UX/UI) across AI, SaaS and healthcare: her workflow, the tools she uses and her work experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261220a9">
+</head>
+<body class="about-page">
+  <!-- ===== Floating nav ===== -->
+  <header class="tn-wrap">
+    <nav class="tn" aria-label="Main">
+      <a href="index.html" class="tn-logo" aria-label="Javeria Syed, home"><span class="tn-sig" aria-hidden="true"><svg viewBox="0 -14 232 96" width="146" height="60"><text x="6" y="52">Javeria</text><path d="M148.5 48.5 C156 55, 163 57, 172 53 C186 47, 206 45, 228 46"/></svg></span></a>
+      <ul class="tn-links" id="tn-links">
+        <li class="tn-hl" aria-hidden="true"></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html" class="is-current" aria-current="page">About</a></li>
+        <li class="tn-m-cta"><a href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk</a></li>
+      </ul>
+      <div class="tn-actions">
+        <button class="tn-sound" type="button" aria-pressed="true" aria-label="Sound is on. Turn sound off" title="Sound on" data-sfx-self><span class="tn-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <a class="tn-cta" href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="tn-toggle" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="sr-only">About Javeria Syed</h1>
+
+    <!-- ===== My workflow: interactive pipeline ===== -->
+    <section class="ab-sec ab-first container" id="how">
+      <h2 class="section-title reveal">My workflow</h2>
+      <p class="ab-sub reveal">How I work now that AI is part of the process: I design in code, a sprint ahead of the developers. Go through it step by step, at your own pace.</p>
+
+      <div class="wf reveal" data-sfx-self>
+        <ol class="wf-steps" role="tablist" aria-label="Workflow steps">
+          <li><button class="wf-step is-on" role="tab" id="wft-1" aria-controls="wfp-1" aria-selected="true"><span class="wf-n">01</span><span class="wf-tx"><b>Understand the brief</b><span>I start with the requirements and make sure I really understand them. If there are new terms or technologies, I learn them first, because the designer should know the product best.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-2" aria-controls="wfp-2" aria-selected="false" tabindex="-1"><span class="wf-n">02</span><span class="wf-tx"><b>Explain it to Claude</b><span>I talk the problem through with my buddy Claude, inside VS Code. I work in real repos, so the design lives next to the code from day one.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-3" aria-controls="wfp-3" aria-selected="false" tabindex="-1"><span class="wf-n">03</span><span class="wf-tx"><b>Research and ideate</b><span>I use Claude skills to research and explore ideas: looking at competitors and patterns, then trying out a few directions quickly.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-4" aria-controls="wfp-4" aria-selected="false" tabindex="-1"><span class="wf-n">04</span><span class="wf-tx"><b>Design in code</b><span>I create the designs in code, with shadcn/ui as my component library. They&rsquo;re real, responsive screens, not just pictures.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-5" aria-controls="wfp-5" aria-selected="false" tabindex="-1"><span class="wf-n">05</span><span class="wf-tx"><b>Share and test a live link</b><span>I share the designs as a live link. Stakeholders click through them and leave feedback, and because it&rsquo;s a real, working platform, my whole team tests it too. That&rsquo;s how I test, and it&rsquo;s how we refined our process.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-6" aria-controls="wfp-6" aria-selected="false" tabindex="-1"><span class="wf-n">06</span><span class="wf-tx"><b>Refine</b><span>I update and fix the designs based on the feedback, applying the right UI/UX laws so every change has a reason behind it.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-7" aria-controls="wfp-7" aria-selected="false" tabindex="-1"><span class="wf-n">07</span><span class="wf-tx"><b>Push to Figma</b><span>Once the designs are approved, I push them to Figma through MCP. Figma is the source of truth: if developers miss anything in the code, they can pick it up there.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-8" aria-controls="wfp-8" aria-selected="false" tabindex="-1"><span class="wf-n">08</span><span class="wf-tx"><b>Maintain the design library</b><span>I look after our design library in both places: the components in code and the matching components in Figma. When something changes in one, I update the other, so the team always works from the same parts.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+          <li><button class="wf-step" role="tab" id="wft-9" aria-controls="wfp-9" aria-selected="false" tabindex="-1"><span class="wf-n">09</span><span class="wf-tx"><b>Hand off the code</b><span>Developers use my code directly and clean it up to their best practices. That speeds everything up, which is why I work sprints ahead of the developers.</span></span><i class="wf-bar" aria-hidden="true"></i></button></li>
+        </ol>
+
+        <div class="wf-side">
+          <div class="wf-stage" tabindex="0" aria-label="Workflow preview. Use the left and right arrow keys to move between steps.">
+            <div class="wf-rail" aria-hidden="true"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i><i data-i="4"></i><i data-i="5"></i><i data-i="6"></i><i data-i="7"></i><i data-i="8"></i></div>
+            <span class="wf-done" aria-hidden="true">&#10003; You&rsquo;ve seen my whole workflow</span>
+            <div class="wf-canvas">
+
+              <!-- 1 Understand -->
+              <div class="wf-p is-on" id="wfp-1" role="tabpanel" aria-labelledby="wft-1">
+                <div class="wv wv-doc" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>requirements.md</span></div>
+                  <div class="wv-body doc">
+                    <p class="doc-h a" style="--d:0">New feature: team workspaces</p>
+                    <p class="a" style="--d:1">Admins can invite members and set <mark>role-based access</mark>.</p>
+                    <p class="a" style="--d:2">Sign-in through <mark>SSO</mark> for enterprise teams.</p>
+                    <p class="a" style="--d:3">Send events to other tools with <mark>webhooks</mark>.</p>
+                    <span class="doc-l a" style="--d:4"></span><span class="doc-l s a" style="--d:4.5"></span>
+                  </div>
+                  <div class="gloss">
+                    <span class="a" style="--d:5"><b>Role-based access</b>who can see and do what</span>
+                    <span class="a" style="--d:6"><b>SSO</b>one login for every tool</span>
+                    <span class="a" style="--d:7"><b>Webhooks</b>apps notify each other</span>
+                  </div>
+                  <span class="chip-ok a" style="--d:8">&#10003; 3 new terms learned</span>
+                </div>
+              </div>
+
+              <!-- 2 Claude in VS Code -->
+              <div class="wf-p" id="wfp-2" role="tabpanel" aria-labelledby="wft-2">
+                <div class="wv wv-code" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>workspaces-app &mdash; VS Code</span></div>
+                  <div class="vs">
+                    <div class="vs-tree">
+                      <span class="t-h">REPO</span>
+                      <span>&#9662; app</span><span class="in">page.tsx</span><span>&#9662; components</span><span class="in">ui</span><span class="on">CLAUDE.md</span><span>package.json</span>
+                    </div>
+                    <div class="vs-chat">
+                      <span class="c-h">Claude</span>
+                      <p class="me a" style="--d:0">Here&rsquo;s the brief for team workspaces. Admins invite people and set roles. Let&rsquo;s plan the screens.</p>
+                      <p class="cl a" style="--d:1.6"><b>&#10035;</b> Got it. A few questions first: can a member be in more than one workspace? Who can change roles?</p>
+                      <p class="me a" style="--d:3.2">Yes to both. Only admins change roles.</p>
+                      <p class="cl a" style="--d:4.6"><b>&#10035;</b> Great. Here&rsquo;s a screen list to start from<span class="caret"></span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 Research -->
+              <div class="wf-p" id="wfp-3" role="tabpanel" aria-labelledby="wft-3">
+                <div class="wv wv-term" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>terminal</span></div>
+                  <div class="wv-body term">
+                    <p class="a" style="--d:0"><em>&rsaquo;</em> /research team workspace patterns</p>
+                    <p class="ok a" style="--d:1">&#10003; Compared 6 similar products</p>
+                    <p class="ok a" style="--d:1.6">&#10003; Found 4 common invite flows</p>
+                    <p class="a" style="--d:2.4"><em>&rsaquo;</em> /ideate invite flow<span class="caret"></span></p>
+                  </div>
+                  <div class="ideas">
+                    <span class="a" style="--d:3.2"><b>A</b>Invite by email</span>
+                    <span class="pick a" style="--d:3.8"><b>B</b>Share a join link<i>&#9733; picked</i></span>
+                    <span class="a" style="--d:4.4"><b>C</b>Bulk upload</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4 Design in code -->
+              <div class="wf-p" id="wfp-4" role="tabpanel" aria-labelledby="wft-4">
+                <div class="wv wv-split" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>invite-dialog.tsx</span></div>
+                  <div class="split">
+                    <pre class="code"><span class="a" style="--d:0"><k>import</k> { Card } <k>from</k> <s>"@/components/ui/card"</s></span>
+<span class="a" style="--d:.5"><k>import</k> { Input } <k>from</k> <s>"@/components/ui/input"</s></span>
+<span class="a" style="--d:1"><k>import</k> { Button } <k>from</k> <s>"@/components/ui/button"</s></span>
+
+<span class="a" style="--d:1.5">&lt;<t>Card</t>&gt;</span>
+<span class="a" style="--d:2">  &lt;<t>Input</t> <p>placeholder</p>=<s>"name@team.com"</s> /&gt;</span>
+<span class="a" style="--d:2.5">  &lt;<t>Button</t>&gt;Send invite&lt;/<t>Button</t>&gt;</span>
+<span class="a" style="--d:3">&lt;/<t>Card</t>&gt;</span></pre>
+                    <div class="prev">
+                      <div class="ui-card a" style="--d:3.4">
+                        <b>Invite your team</b><small>They&rsquo;ll get an email to join.</small>
+                        <span class="ui-in">name@team.com</span>
+                        <span class="ui-btn">Send invite</span>
+                      </div>
+                      <span class="tag-sc a" style="--d:4">shadcn/ui</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5 Live link -->
+              <div class="wf-p" id="wfp-5" role="tabpanel" aria-labelledby="wft-5">
+                <div class="wv wv-web" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span class="url">&#128274; preview link &middot; /workspaces</span></div>
+                  <div class="web">
+                    <div class="w-side"><span></span><span class="on"></span><span></span><span></span></div>
+                    <div class="w-main">
+                      <span class="w-h"></span>
+                      <div class="w-rows"><span></span><span></span><span></span></div>
+                      <span class="pin a" style="--d:1;left:58%;top:12%">1</span>
+                      <span class="bub a" style="--d:1.4;left:42%;top:26%"><b>Product lead</b>Can roles be picked while inviting?</span>
+                      <span class="pin a" style="--d:2.6;left:24%;top:62%">2</span>
+                      <span class="bub a" style="--d:3;left:8%;top:76%"><b>Client</b>Love how simple this is &#128077;</span>
+                      <span class="pin a" style="--d:3.9;left:86%;top:44%">3</span>
+                      <span class="bub a" style="--d:4.2;left:53%;top:58%"><b>Teammate</b>Tested on my phone, invite works &#10003;</span>
+                    </div>
+                  </div>
+                  
+                  <span class="chip-ok a" style="--d:5.2">Tested by the whole team</span>
+                </div>
+              </div>
+
+              <!-- 6 Refine -->
+              <div class="wf-p" id="wfp-6" role="tabpanel" aria-labelledby="wft-6">
+                <div class="wv wv-ref" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>Invite dialog &middot; v2</span></div>
+                  <div class="ref">
+                    <div class="ref-col">
+                      <span class="ref-k">Before</span>
+                      <div class="ref-ui old"><span></span><span></span><span></span><span></span><span></span><span></span><em>OK</em></div>
+                    </div>
+                    <span class="ref-arr a" style="--d:.6">&rarr;</span>
+                    <div class="ref-col a" style="--d:1">
+                      <span class="ref-k">After</span>
+                      <div class="ref-ui new"><span></span><span></span><span></span><em>Send invite</em></div>
+                    </div>
+                  </div>
+                  <div class="laws">
+                    <span class="a" style="--d:1.8"><b>Hick&rsquo;s law</b>fewer choices, faster decisions</span>
+                    <span class="a" style="--d:2.5"><b>Fitts&rsquo;s law</b>a bigger, closer main button</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 7 Figma -->
+              <div class="wf-p" id="wfp-7" role="tabpanel" aria-labelledby="wft-7">
+                <div class="wv wv-fig" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>Workspaces &mdash; Figma</span></div>
+                  <div class="fig">
+                    <div class="fig-tool"><span></span><span></span><span></span><span></span></div>
+                    <div class="fig-can">
+                      <div class="fr a" style="--d:.6"><small>Invite</small><span></span></div>
+                      <div class="fr a" style="--d:1.2"><small>Members</small><span></span></div>
+                      <div class="fr a" style="--d:1.8"><small>Roles</small><span></span></div>
+                      <span class="mcp a" style="--d:0">&#8645; Sent from code via Figma MCP</span>
+                    </div>
+                  </div>
+                  <span class="chip-ok a" style="--d:2.6">&#9733; Source of truth for the team</span>
+                </div>
+              </div>
+
+              <!-- 8 Design library -->
+              <div class="wf-p" id="wfp-8" role="tabpanel" aria-labelledby="wft-8">
+                <div class="wv wv-lib" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>Design library</span></div>
+                  <div class="dl">
+                    <div class="dl-head"><span>Code &middot; components/ui</span><span></span><span>Figma &middot; Components</span></div>
+                      <div class="dl-row a" style="--d:0.4"><span class="dl-c"><em>&lt;/&gt;</em>button.tsx</span><span class="dl-sync"></span><span class="dl-f"><em>&#9670;</em>Button</span></div>
+                      <div class="dl-row a" style="--d:1.0"><span class="dl-c"><em>&lt;/&gt;</em>input.tsx</span><span class="dl-sync"></span><span class="dl-f"><em>&#9670;</em>Input</span></div>
+                      <div class="dl-row a" style="--d:1.6"><span class="dl-c"><em>&lt;/&gt;</em>card.tsx</span><span class="dl-sync"></span><span class="dl-f"><em>&#9670;</em>Card</span></div>
+                      <div class="dl-row a" style="--d:2.1999999999999997"><span class="dl-c"><em>&lt;/&gt;</em>dialog.tsx</span><span class="dl-sync"></span><span class="dl-f"><em>&#9670;</em>Dialog</span></div>
+                    <div class="dl-tok a" style="--d:3"><span>Tokens</span><i style="background:#c99c7c"></i><i style="background:#efe7df"></i><i style="background:#2a221d"></i><i style="background:#9fb59a"></i><b>shared in both</b></div>
+                  </div>
+                  <span class="chip-ok a" style="--d:3.8">&#8645; Code and Figma in sync</span>
+                </div>
+              </div>
+
+              <!-- 9 Handoff -->
+              <div class="wf-p" id="wfp-9" role="tabpanel" aria-labelledby="wft-9">
+                <div class="wv wv-hand" aria-hidden="true">
+                  <div class="wv-bar"><i></i><i></i><i></i><span>Sprint board</span></div>
+                  <div class="lanes">
+                    <div class="lane"><span class="ln-k">Design</span><span class="sp done">S4</span><span class="sp done">S5</span><span class="sp now">S6</span><span class="sp">S7</span></div>
+                    <div class="lane"><span class="ln-k">Dev</span><span class="sp done">S4</span><span class="sp now">S5</span><span class="sp">S6</span><span class="sp">S7</span></div>
+                    <span class="ahead a" style="--d:.6">&larr; one sprint ahead &rarr;</span>
+                  </div>
+                  <div class="commits">
+                    <p class="a" style="--d:1.2"><i class="cd"></i><b>design</b> invite flow, ready for dev</p>
+                    <p class="a" style="--d:1.9"><i class="cv"></i><b>dev</b> refactor to team conventions</p>
+                    <p class="a" style="--d:2.6"><i class="cv"></i><b>dev</b> add API and tests</p>
+                    <p class="mg a" style="--d:3.3">&#10003; Merged and shipped</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <p class="wf-cap" aria-hidden="true"></p>
+          <div class="wf-ctl">
+            <button class="wf-btn wf-prev" type="button" aria-label="Previous step"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="wf-btn wf-replay" type="button" aria-label="Replay this step"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            <span class="wf-count"><b>01</b> / 09<em class="wf-seen">1 of 9 seen</em></span>
+            <button class="wf-next" type="button"><span class="wf-next-k">Next</span><span class="wf-next-t">Explain it to Claude</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="wf-live sr-only" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tech stack ===== -->
+    <section class="ab-sec container" id="stack">
+      <h2 class="section-title reveal">My tech stack</h2>
+      <p class="ab-sub reveal">The tools I design and prototype with every day.</p>
+      <ul class="tstack reveal">
+        <li><span class="tstack-ic"><img src="assets/stack/figma.svg" alt="" width="40" height="40"></span><b>Figma</b><span>UI, prototypes and design systems</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/figma.svg" alt="" width="40" height="40"><em>MCP</em></span><b>Figma MCP</b><span>Connects my Figma files to code</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/shadcn.svg" alt="" width="40" height="40"></span><b>shadcn/ui</b><span>The component library I design with</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/claudecode.svg" alt="" width="40" height="40"></span><b>Claude Code</b><span>Turns designs into working prototypes</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/vscode.svg" alt="" width="40" height="40"></span><b>VS Code</b><span>Where design and code meet</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/claude.svg" alt="" width="40" height="40"></span><b>Claude</b><span>Research, writing and faster workflows</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/openai.svg" alt="" width="40" height="40"></span><b>GPT</b><span>OpenAI&rsquo;s AI models</span></li>
+        <li><span class="tstack-ic"><img src="assets/stack/azure.svg" alt="" width="40" height="40"></span><b>Azure</b><span>Microsoft&rsquo;s cloud platform</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== Work experience ===== -->
+    <section class="ab-sec container" id="experience">
+      <h2 class="section-title reveal">Work experience</h2>
+      <p class="ab-sub reveal">Where I&rsquo;ve designed so far.</p>
+      <div class="xp reveal">
+        <ol class="xp-list">
+          <li class="xp-row is-now"><span class="xp-date">Feb 2026 – Present</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>10Pearls</b><span>UI/UX Designer</span></span><span class="xp-now">Now</span></li>
+          <li class="xp-row"><span class="xp-date">2024 – 2025</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>Centrox.AI</b><span>Product Designer</span></span></li>
+          <li class="xp-row"><span class="xp-date">2023 – 2024</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>Techswivel</b><span>UX/UI Designer</span></span></li>
+        </ol>
+        <details class="xp-more">
+          <summary><span>Earlier roles</span><span class="xp-more-n">4 roles &middot; 2022 – 2023</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ol class="xp-list">
+          <li class="xp-row"><span class="xp-date">Feb – May 2023</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>Dextersol</b><span>UX/UI Designer</span></span></li>
+          <li class="xp-row"><span class="xp-date">Oct – Dec 2022</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>2nd Mouse Ventures</b><span>UX/UI Designer</span></span></li>
+          <li class="xp-row"><span class="xp-date">Jul – Oct 2022</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>Tragget</b><span>UX/UI Designer</span></span></li>
+          <li class="xp-row"><span class="xp-date">Mar – Oct 2022</span><span class="xp-dot" aria-hidden="true"></span><span class="xp-main"><b>Mexil Software Solutions</b><span>UX/UI Designer</span></span></li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== Education & certifications ===== -->
+    <section class="ab-sec container" id="education">
+      <h2 class="section-title reveal">Education &amp; certifications</h2>
+      <p class="ab-sub reveal">Where I learned the basics, and how I keep learning.</p>
+      <div class="edu reveal">
+        <article class="edu-card">
+          <span class="edu-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+          <span class="edu-k">Education</span>
+          <h3>Bachelor&rsquo;s in Computer Science</h3>
+          <p>NUST, Islamabad</p>
+          <span class="edu-d">Sep 2018 &ndash; Jun 2022</span>
+        </article>
+        <div class="cert">
+          <span class="edu-k">Certifications</span>
+          <ul>
+            <li><span class="seal" aria-hidden="true"></span><span class="cert-t"><b>Claude AI UI/UX: Complete Workflow from Brief to Figma</b><span>Udemy</span></span><span class="cert-d">Sep 2026</span></li>
+            <li><span class="seal" aria-hidden="true"></span><span class="cert-t"><b>Figma UI/UX Advanced</b><span>Udemy</span></span><span class="cert-d">May 2025</span></li>
+            <li><span class="seal" aria-hidden="true"></span><span class="cert-t"><b>Google UX Design Professional Certificate</b><span>Coursera &amp; Google &middot; 7 courses</span></span><span class="cert-d">Aug 2021</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <div class="container sf-bar">
+      <span class="sf-copyright">&copy; 2026 Javeria Syed</span>
+      <ul class="sf-icons">
+        <li><a href="mailto:javeriasyed12@gmail.com" aria-label="Email me" title="javeriasyed12@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a></li>
+        <li data-link="linkedin"><a href="https://www.linkedin.com/in/javeria-syed-492702210" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li data-link="behance"><a href="https://www.behance.net/javeriasyed" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 5.2c.8 0 1.5.1 2.1.2.6.1 1.1.3 1.6.6.4.3.8.7 1 1.2.2.5.3 1.1.3 1.8 0 .8-.2 1.4-.5 1.9-.4.5-.9.9-1.6 1.3.9.3 1.6.8 2.1 1.4.5.7.7 1.5.7 2.4 0 .8-.2 1.4-.5 2-.3.6-.7 1-1.3 1.4-.5.4-1.2.6-1.9.8-.7.2-1.4.3-2.1.3H0V5.2h7.8zm-.5 5.4c.6 0 1.2-.2 1.6-.5.4-.3.6-.8.6-1.5 0-.4-.1-.7-.2-.9-.1-.2-.3-.4-.5-.6-.2-.1-.5-.2-.8-.3-.3-.1-.6-.1-1-.1H3.4v3.9h3.9zm.2 5.7c.4 0 .7 0 1-.1.3-.1.6-.2.9-.4.2-.2.4-.4.6-.7.1-.3.2-.7.2-1.1 0-.9-.2-1.5-.7-1.9-.5-.4-1.2-.6-2-.6H3.4v4.8h4.1zM16.7 16.2c.5.5 1.2.7 2.1.7.7 0 1.2-.2 1.7-.5.5-.3.7-.7.8-1h2.6c-.4 1.3-1.1 2.2-1.9 2.8-.8.6-1.9.8-3.1.8-.9 0-1.6-.1-2.3-.4-.7-.3-1.3-.7-1.7-1.2-.5-.5-.8-1.1-1.1-1.8-.3-.7-.4-1.5-.4-2.3 0-.8.1-1.5.4-2.2.3-.7.6-1.3 1.1-1.8.5-.5 1.1-.9 1.7-1.2.7-.3 1.4-.4 2.3-.4.9 0 1.7.2 2.4.5.7.4 1.2.8 1.7 1.4.4.6.8 1.3 1 2 .2.8.3 1.5.2 2.4h-7.7c0 .9.3 1.7.8 2.2zm3.4-5.6c-.4-.4-1-.6-1.8-.6-.5 0-.9.1-1.2.3-.3.2-.6.4-.8.6-.2.2-.3.5-.4.8-.1.3-.1.5-.1.7h4.8c-.1-.8-.4-1.4-.5-1.8zM15.4 6.3h6v1.5h-6z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+  <script src="main.js?v=20261220a9"></script>
+  <script>
+    // My workflow: step-by-step, fully user controlled, with sound
+    (() => {
+      const wf = document.querySelector('.wf'); if (!wf) return;
+      const tabs = [...wf.querySelectorAll('.wf-step')], panes = [...wf.querySelectorAll('.wf-p')];
+      const stage = wf.querySelector('.wf-stage'), cap = wf.querySelector('.wf-cap'), live = wf.querySelector('.wf-live');
+      const rail = [...wf.querySelectorAll('.wf-rail i')], count = wf.querySelector('.wf-count b'), seenEl = wf.querySelector('.wf-seen');
+      const nextBtn = wf.querySelector('.wf-next'), nextT = wf.querySelector('.wf-next-t'), nextK = wf.querySelector('.wf-next-k');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const N = tabs.length, seen = new Set();
+      let cur = -1, timers = [], finished = false;
+      const title = i => tabs[i].querySelector('.wf-tx b').textContent;
+      const fit = () => wf.style.setProperty('--s', Math.min(1, stage.clientWidth / wf.querySelector('.wf-canvas').offsetWidth));
+      fit(); addEventListener('resize', fit);
+
+      // ---- sound (shares the site's on/off switch) ----
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let ctx = null, out = null, on = true, unlocked = false;
+      try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
+      document.addEventListener('sfxchange', e => { on = e.detail; });
+      const ac = () => { if (!ctx) { ctx = new AC(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+      const ok = () => on && unlocked && AC;
+      function tone(f, t, peak, a, d, type = 'sine', f2) {
+        const c = ac(), o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d);
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + .05);
+      }
+      function hiss(t, dur, from, to, vol) {
+        const c = ac(), len = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const n = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+        n.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(from, t); bp.frequency.exponentialRampToValueAtTime(to, t + dur);
+        g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t + dur + .02);
+      }
+      const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];   // rises with each step
+      const sfx = {
+        step(i, dir) { if (!ok()) return; const t = ac().currentTime + .01;
+          hiss(t, .22, dir < 0 ? 2200 : 700, dir < 0 ? 700 : 2200, .05);
+          tone(scale[i], t + .05, .06, .006, .7); tone(scale[i] * 2, t + .05, .012, .004, .3); },
+        key() { if (!ok()) return; const t = ac().currentTime;
+          for (let k = 0; k < 3; k++) { const tk = t + k * .055 + Math.random() * .02; hiss(tk, .025, 3500, 2600, .05); tone(1800 + Math.random() * 400, tk, .012, .001, .02, 'square'); } },
+        pop() { if (!ok()) return; const t = ac().currentTime; tone(420, t, .07, .004, .12, 'sine', 900); },
+        ding() { if (!ok()) return; const t = ac().currentTime; tone(1046.5, t, .05, .005, .5); tone(1567.98, t + .09, .045, .005, .7); },
+        bump() { if (!ok()) return; const t = ac().currentTime; tone(220, t, .06, .004, .12, 'sine', 160); },
+        done() { if (!ok()) return; const t = ac().currentTime + .05; [659.25, 783.99, 987.77, 1318.51].forEach((f, k) => { tone(f, t + k * .11, .055, .01, 1.1); tone(f * 2, t + k * .11, .01, .005, .4); }); }
+      };
+      const unlock = () => { unlocked = true; };
+      wf.addEventListener('pointerdown', unlock, true); wf.addEventListener('keydown', unlock, true);
+
+      const kind = el => el.matches('.chip-ok, .mg') ? 'ding'
+        : el.closest('.term, .code, .doc, .commits, .vs-chat, .dl') && !el.matches('.ui-card') ? 'key' : 'pop';
+
+      function play(pane) {
+        timers.forEach(clearTimeout); timers = [];
+        wf.classList.remove('is-done');
+        const items = [...pane.querySelectorAll('.a')];
+        // restart the CSS animations
+        pane.classList.remove('is-on'); void pane.offsetWidth; pane.classList.add('is-on');
+        let end = 0;
+        items.forEach(el => {
+          const ms = reduce ? 0 : ((parseFloat(el.style.getPropertyValue('--d')) || 0) * .32 + .15) * 1000;
+          end = Math.max(end, ms);
+          if (!reduce) timers.push(setTimeout(() => sfx[kind(el)](), ms + 60));
+        });
+        timers.push(setTimeout(() => wf.classList.add('is-done'), end + 500));
+      }
+
+      function go(i, opts = {}) {
+        if (i < 0) { sfx.bump(); return; }
+        if (i >= N) { if (finished) i = 0; else { sfx.bump(); return; } }
+        const dir = i > cur ? 1 : -1;
+        cur = i; seen.add(i);
+        tabs.forEach((t, k) => { const isOn = k === i; t.classList.toggle('is-on', isOn); t.classList.toggle('is-seen', seen.has(k)); t.setAttribute('aria-selected', isOn); t.tabIndex = isOn ? 0 : -1; });
+        panes.forEach((p, k) => { if (k !== i) p.classList.remove('is-on'); });
+        rail.forEach((r, k) => { r.classList.toggle('on', k === i); r.classList.toggle('seen', seen.has(k)); });
+        const ol = tabs[0].closest('ol'); wf.style.setProperty('--line', Math.max(0, tabs[i].getBoundingClientRect().top - ol.getBoundingClientRect().top - 22 + 14) + 'px');
+        cap.textContent = tabs[i].querySelector('.wf-tx span').textContent;
+        count.textContent = String(i + 1).padStart(2, '0');
+        seenEl.textContent = seen.size === N ? 'All steps seen' : `${seen.size} of ${N} seen`;
+        wf.classList.toggle('is-first', i === 0);
+        const last = i === N - 1;
+        if (!finished && seen.size === N) { finished = true; wf.classList.add('is-finished'); setTimeout(() => sfx.done(), 900); live.textContent = 'You have seen every step of my workflow.'; }
+        if (last) { nextK.textContent = finished ? 'Done' : 'Next'; nextT.textContent = finished ? 'Start again' : 'Next'; }
+        else { nextK.textContent = 'Next'; nextT.textContent = title(i + 1); }
+        // jump to an unseen step if one was skipped
+        const skipped = [...Array(N).keys()].find(k => !seen.has(k) && k < i);
+        wf.querySelector('.wf-skip')?.remove();
+        if (skipped !== undefined) {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'wf-skip';
+          b.innerHTML = `You skipped <b>${String(skipped + 1).padStart(2, '0')} ${title(skipped)}</b>`;
+          b.addEventListener('click', () => go(skipped));
+          wf.querySelector('.wf-side').appendChild(b);
+        }
+        if (opts.sound !== false) sfx.step(i, dir);
+        play(panes[i]);
+        if (opts.focus) tabs[i].focus();
+        if (matchMedia('(max-width:860px)').matches) { const ol = tabs[i].closest('ol'), li = tabs[i].parentElement; ol.scrollTo({ left: li.getBoundingClientRect().left - ol.getBoundingClientRect().left + ol.scrollLeft - 20, behavior: 'smooth' }); }
+      }
+
+      tabs.forEach((t, k) => {
+        t.addEventListener('click', () => go(k));
+        t.addEventListener('keydown', e => {
+          const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+          if (d) { e.preventDefault(); go(cur + d, { focus: true }); }
+          if (e.key === 'Home') { e.preventDefault(); go(0, { focus: true }); }
+          if (e.key === 'End') { e.preventDefault(); go(N - 1, { focus: true }); }
+        });
+      });
+      rail.forEach((r, k) => r.addEventListener('click', e => { e.stopPropagation(); go(k); }));
+      nextBtn.addEventListener('click', () => go(cur + 1));
+      wf.querySelector('.wf-prev').addEventListener('click', () => go(cur - 1));
+      wf.querySelector('.wf-replay').addEventListener('click', () => { sfx.step(cur, 1); play(panes[cur]); });
+      stage.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+      // tap the screen to go on, swipe to go either way
+      let sx = null, sy = null;
+      stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+      stage.addEventListener('pointerup', e => {
+        if (sx === null || e.target.closest('.wf-rail')) { sx = null; return; }
+        const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) go(cur + 1);
+      });
+      go(0, { sound: false });
+      // start the first step's animation when it scrolls into view
+      new IntersectionObserver((es, io) => es.forEach(e => { if (e.isIntersecting) { play(panes[cur]); io.disconnect(); } }), { threshold: .45 }).observe(stage);
+    })();
+  </script>
+</body>
+</html>

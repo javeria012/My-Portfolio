@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketMate · Javeria Syed</title>
+  <meta name="claude:search" content="A UX case study page for PocketMate, a live AI mental-health companion mobile app: cover of three phone screens, overview, sticky section navigation, existing product audit, gaps, research, information architecture, high-fidelity redesign, prototyping, impact metrics and learnings.">
+  <meta name="description" content="Case study: redesigning PocketMate, a live AI mental-health companion app, by Javeria Syed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261220a9">
+</head>
+<body class="cs-page pc pc-pm" style="--pc:#5b82ff;--pd:#0d1a3d;--pi:#2f55d4;--pt:#e8edfd">
+  <!-- ===== Floating nav ===== -->
+  <header class="tn-wrap">
+    <nav class="tn" aria-label="Main">
+      <a href="../index.html" class="tn-logo" aria-label="Javeria Syed, home"><span class="tn-sig" aria-hidden="true"><svg viewBox="0 -14 232 96" width="146" height="60"><text x="6" y="52">Javeria</text><path d="M148.5 48.5 C156 55, 163 57, 172 53 C186 47, 206 45, 228 46"/></svg></span></a>
+      <ul class="tn-links" id="tn-links">
+        <li class="tn-hl" aria-hidden="true"></li>
+        <li><a href="../index.html#work" class="is-current" aria-current="page">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li class="tn-m-cta"><a href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk</a></li>
+      </ul>
+      <div class="tn-actions">
+        <button class="tn-sound" type="button" aria-pressed="true" aria-label="Sound is on. Turn sound off" title="Sound on" data-sfx-self><span class="tn-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <a class="tn-cta" href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="tn-toggle" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article class="cs container">
+
+      <div class="pc-hero">
+      <header class="cs-head">
+        <a class="cs-back reveal" href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
+        <p class="cs-kick reveal"><span class="ck-n">01</span><span class="ck-line" aria-hidden="true"></span><span class="ck-t">Centrox.AI &middot; 2024 – 25</span></p>
+        <h1 class="cs-title reveal">Redesigning <em class="hero-serif">PocketMate</em>, an AI mental health app</h1>
+        <p class="cs-lede reveal">PocketMate is a live AI mental-health companion, now used by 1,000+ active members. It offers real-time chat, AI calling, smart scheduling and writing help. As lead UX designer, I took the early product and turned it into one clear, calm experience.</p>
+        <ul class="cs-tags reveal" aria-label="Tags"><li>AI</li><li>Mental health</li><li>Mobile app</li><li>Redesign</li></ul>
+      </header>
+
+      <div class="cs-cover reveal"><div class="cv cv-phones" style="--t:#e9e8f5" role="img" aria-label="Three PocketMate screens: reserving a session, the redesigned home and an AI chat"><span class="dev dev-phone cv-l"><img src="../assets/tiles/pm-c.webp" alt="" width="540" height="1168"></span><span class="dev dev-phone cv-c"><img src="../assets/tiles/pm-a.webp" alt="" width="540" height="1168"></span><span class="dev dev-phone cv-r"><img src="../assets/tiles/pm-b.webp" alt="" width="540" height="1168"></span></div></div>
+      </div>
+
+      <dl class="cs-meta reveal">
+        <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+        <div><dt>Timeline</dt><dd>1 year</dd></div>
+        <div><dt>Team</dt><dd>1 UX designer, 2 developers, 1 product manager</dd></div>
+        <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+      </dl>
+
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="Case study sections">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#existing">Starting point</a></li>
+            <li><a href="#ia">Information architecture</a></li>
+            <li><a href="#redesign">Redesign</a></li>
+            <li><a href="#iterations">Prototyping</a></li>
+            <li><a href="#impact">Impact</a></li>
+            <li><a href="#learnings">Learnings</a></li>
+          </ol>
+        </nav>
+
+        <div class="cs-content">
+          <section id="overview" class="cs-sec reveal">
+            <p class="eyebrow">Overview</p>
+            <h2>The short version</h2>
+            <div class="nbox fx"><div><span class="nbox-n">01</span><b>Challenge</b><p>An early product with missing features, complicated flows and an inconsistent UI.</p></div><div><span class="nbox-n">02</span><b>What I did</b><p>Audited the product, redesigned the information architecture and the full high-fidelity UI, then prototyped and iterated it with the team.</p></div><div><span class="nbox-n">03</span><b>Result</b><p>Launched to 1,000+ active users, with 25% more daily active users.</p></div></div>
+          </section>
+
+          <section id="problem" class="cs-sec reveal">
+            <p class="eyebrow">Problem</p>
+            <h2>Generic support doesn't help</h2>
+            <p>People looking for mental-health support often find generic solutions. They worry about privacy, and they rarely get empathetic, real-time engagement when they need it.</p>
+            <p>PocketMate's answer is a personalized AI companion: empathetic chat and calls, mood tracking, an Ask &amp; Refine writing assistant, and a privacy-first approach.</p>
+          </section>
+
+          <section id="existing" class="cs-sec reveal">
+            <p class="eyebrow">Starting point</p>
+            <h2>Where it started</h2>
+            <p>A first version already existed. I audited what was built, what was planned and what wasn&rsquo;t working, to find exactly where the experience needed to improve.</p>
+            <div class="cs-pair cs-ba">
+              <figure class="cs-fig"><div class="phone-stage"><img src="../assets/pocketmate/home-old.webp" alt="The original PocketMate home screen" width="860" height="1768"></div><figcaption>Before: the original home screen</figcaption></figure>
+              <figure class="cs-fig"><div class="phone-stage"><img src="../assets/pocketmate/home-new.webp" alt="The redesigned PocketMate home screen" width="860" height="1768"></div><figcaption>After: an actionable home with mood check-in, next session and care options</figcaption></figure>
+            </div>
+            <h3 class="cs-h3">Gaps I found</h3>
+            <div class="ichips fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg></span><span>Missing core features</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg></span><span>Overcomplicated user flows</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" /></svg></span><span>Inconsistent UI elements</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></span><span>Areas not aligned with the product&rsquo;s final goals</span></div></div>
+          </section>
+
+          <section id="ia" class="cs-sec reveal">
+            <p class="eyebrow">Information architecture</p>
+            <h2>Six clear pillars</h2>
+            <p>I restructured the app around six core features, so every part of PocketMate has one obvious home.</p>
+            <div class="iboxes fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><b>AI Chat</b><p>Empathetic conversations, any time</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><b>Ask &amp; Refine</b><p>Help writing hard messages</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg></span><b>Real-time AI calling</b><p>Talk it through, out loud</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Mood tracking</b><p>Daily check-ins that train the AI</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b>AI scheduling</b><p>Book and manage care sessions</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/></svg></span><b>Subscriptions</b><p>Clear plans, no surprises</p></div></div>
+            <figure class="cs-fig ia-fig">
+              <div class="ia" role="img" aria-label="PocketMate information architecture: Splash screen leads to Onboarding, then Home screen. Home branches to AI Chat, AI Session Schedule, Profile, Quizzes, Subscription plan, Ask and Refine, AI Calls, Daily mood check-in and Notifications.">
+                <div class="ia-spine"><span>Splash screen</span><i></i><span>Onboarding</span><i></i><span class="ia-home">Home screen</span><i></i></div>
+                <div class="ia-grid"><div class="ia-node "><b>AI Chat</b><ol class="ia-kids"><li>Chat</li><li>History</li><li>Remaining</li></ol></div><div class="ia-node "><b>AI Session Schedule</b><ol class="ia-kids"><li>Schedule</li><li>Reschedule</li><li>Cancel</li></ol></div><div class="ia-node ia-tall"><b>Profile</b><ol class="ia-kids"><li>Subscriptions</li><li>Edit profile</li><li>AI tone selector</li><li>Notification settings</li><li>Invite friends</li><li>App lock</li><li>Delete account</li><li>Privacy policy</li><li>Log out</li></ol></div><div class="ia-node "><b>Quizzes</b><ol class="ia-kids seq"><li>Categories</li><li>Quizzes</li></ol></div><div class="ia-node "><b>Subscription plan</b><ol class="ia-kids"><li>Buy a plan</li><li>Cancel plan</li></ol></div><div class="ia-node ia-wide"><b>Direct from home</b><ul class="ia-direct"><li>Ask &amp; Refine</li><li>AI Calls</li><li>Daily mood check-in</li><li>Notifications</li></ul></div></div>
+              </div>
+              <figcaption>Information architecture: every core feature sits one tap from the home screen</figcaption>
+            </figure>
+          </section>
+
+          <section id="redesign" class="cs-sec reveal">
+            <p class="eyebrow">High-fidelity redesign</p>
+            <h2>A calmer, simpler interface</h2>
+            <ul class="cs-list"><li>A dark, soft visual language made for late-night check-ins</li><li>An actionable home with your mood, next session and care options</li><li>Clearer subscriptions, and components developers could scale</li></ul>
+            <figure class="cs-fig"><img class="cs-img" src="../assets/pocketmate/screens.webp" alt="Three key PocketMate screens: reserving a session, an AI chat, and a live AI call" width="3840" height="2220"><figcaption>Key screens: reserve a session, chat with the AI companion, and talk to it in a live call</figcaption></figure>
+          </section>
+
+          <section id="iterations" class="cs-sec reveal">
+            <p class="eyebrow">Prototyping &amp; iterations</p>
+            <h2>Testing the details</h2>
+            <p>I prototyped the interactions that mattered most, and refined each round with stakeholder feedback, internal testing and development constraints.</p><div class="ichips fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg></span><span>Chat interactions</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg></span><span>The Ask &amp; Refine editor</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5" /> <path d="M15 12H3" /> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg></span><span>Onboarding</span></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /></svg></span><span>Subscriptions and paywall</span></div></div>
+          </section>
+
+          <section id="impact" class="cs-sec reveal">
+            <p class="eyebrow">Impact</p>
+            <h2>Launch and growth</h2>
+            <div class="stats fx">
+              <div><b class="cnt" data-to="1000" data-suf="+">1,000+</b><span>active users</span><span class="st-ppl" aria-hidden="true"><i style="--k:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i><i style="--k:9"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></svg></i></span></div>
+              <div><b class="cnt" data-to="25" data-pre="+" data-suf="%">+25%</b><span>daily active users</span><span class="st-bars" aria-hidden="true"><i style="--h:80%"><em>Before</em></i><i class="on" style="--h:100%"><em>After</em></i></span></div>
+              <div><b class="cnt" data-to="18" data-pre="+" data-suf="%">+18%</b><span>session duration</span><span class="st-bars" aria-hidden="true"><i style="--h:85%"><em>Before</em></i><i class="on" style="--h:100%"><em>After</em></i></span></div>
+              <div><b class="cnt" data-to="40" data-pre="+" data-suf="%">+40%</b><span>user satisfaction scores</span><span class="st-bars" aria-hidden="true"><i style="--h:71%"><em>Before</em></i><i class="on" style="--h:100%"><em>After</em></i></span></div>
+            </div>
+            <p>The clearer home screen, simpler flows and visible features helped people come back more often and stay longer. That gave PocketMate a stronger base to grow its subscriptions.</p>
+          </section>
+
+          <section id="learnings" class="cs-sec reveal">
+            <p class="eyebrow">Learnings</p>
+            <h2>What I learned</h2>
+            <ul class="cs-list">
+              <li>Users want empathetic, real-time and personal support.</li>
+              <li>Clear onboarding and visible features drive engagement.</li>
+              <li>Balancing privacy with guidance builds trust.</li>
+            </ul>
+            <p><b>Next steps:</b> PocketMate keeps evolving, and I continue to improve the experience based on what users tell us.</p>
+          </section>
+        </div>
+      </div>
+
+      <a class="cs-next reveal" href="lumenhire.html">
+        <span class="eyebrow">Next project</span>
+        <span class="cs-next-title">LumenHire <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </article>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <div class="container sf-bar">
+      <span class="sf-copyright">&copy; 2026 Javeria Syed</span>
+      <ul class="sf-icons">
+        <li><a href="mailto:javeriasyed12@gmail.com" aria-label="Email me" title="javeriasyed12@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a></li>
+        <li data-link="linkedin"><a href="https://www.linkedin.com/in/javeria-syed-492702210" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li data-link="behance"><a href="https://www.behance.net/javeriasyed" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 5.2c.8 0 1.5.1 2.1.2.6.1 1.1.3 1.6.6.4.3.8.7 1 1.2.2.5.3 1.1.3 1.8 0 .8-.2 1.4-.5 1.9-.4.5-.9.9-1.6 1.3.9.3 1.6.8 2.1 1.4.5.7.7 1.5.7 2.4 0 .8-.2 1.4-.5 2-.3.6-.7 1-1.3 1.4-.5.4-1.2.6-1.9.8-.7.2-1.4.3-2.1.3H0V5.2h7.8zm-.5 5.4c.6 0 1.2-.2 1.6-.5.4-.3.6-.8.6-1.5 0-.4-.1-.7-.2-.9-.1-.2-.3-.4-.5-.6-.2-.1-.5-.2-.8-.3-.3-.1-.6-.1-1-.1H3.4v3.9h3.9zm.2 5.7c.4 0 .7 0 1-.1.3-.1.6-.2.9-.4.2-.2.4-.4.6-.7.1-.3.2-.7.2-1.1 0-.9-.2-1.5-.7-1.9-.5-.4-1.2-.6-2-.6H3.4v4.8h4.1zM16.7 16.2c.5.5 1.2.7 2.1.7.7 0 1.2-.2 1.7-.5.5-.3.7-.7.8-1h2.6c-.4 1.3-1.1 2.2-1.9 2.8-.8.6-1.9.8-3.1.8-.9 0-1.6-.1-2.3-.4-.7-.3-1.3-.7-1.7-1.2-.5-.5-.8-1.1-1.1-1.8-.3-.7-.4-1.5-.4-2.3 0-.8.1-1.5.4-2.2.3-.7.6-1.3 1.1-1.8.5-.5 1.1-.9 1.7-1.2.7-.3 1.4-.4 2.3-.4.9 0 1.7.2 2.4.5.7.4 1.2.8 1.7 1.4.4.6.8 1.3 1 2 .2.8.3 1.5.2 2.4h-7.7c0 .9.3 1.7.8 2.2zm3.4-5.6c-.4-.4-1-.6-1.8-.6-.5 0-.9.1-1.2.3-.3.2-.6.4-.8.6-.2.2-.3.5-.4.8-.1.3-.1.5-.1.7h4.8c-.1-.8-.4-1.4-.5-1.8zM15.4 6.3h6v1.5h-6z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+  <script src="../main.js?v=20261220a9"></script>
+  <script src="../case.js?v=20261220a9"></script>
+</body>
+</html>

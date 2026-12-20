@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinjo · Javeria Syed</title>
+  <meta name="claude:search" content="A UX case study page for Kinjo, a family organizer mobile app with chores, medicine reminders, groceries and car maintenance: overview, users, competitive research, roles and permissions, user flows, branding, design library, UI design, design decisions and next steps.">
+  <meta name="description" content="Case study: designing Kinjo, one shared app for a family's groceries, chores, medicines and car maintenance, by Javeria Syed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261220a9">
+</head>
+<body class="cs-page pc pc-kj" style="--pc:#86c93a;--pd:#1d3307;--pi:#4f8a14;--pt:#ecf4df">
+  <!-- ===== Floating nav ===== -->
+  <header class="tn-wrap">
+    <nav class="tn" aria-label="Main">
+      <a href="../index.html" class="tn-logo" aria-label="Javeria Syed, home"><span class="tn-sig" aria-hidden="true"><svg viewBox="0 -14 232 96" width="146" height="60"><text x="6" y="52">Javeria</text><path d="M148.5 48.5 C156 55, 163 57, 172 53 C186 47, 206 45, 228 46"/></svg></span></a>
+      <ul class="tn-links" id="tn-links">
+        <li class="tn-hl" aria-hidden="true"></li>
+        <li><a href="../index.html#work" class="is-current" aria-current="page">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li class="tn-m-cta"><a href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk</a></li>
+      </ul>
+      <div class="tn-actions">
+        <button class="tn-sound" type="button" aria-pressed="true" aria-label="Sound is on. Turn sound off" title="Sound on" data-sfx-self><span class="tn-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <a class="tn-cta" href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="tn-toggle" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article class="cs container">
+
+      <div class="pc-hero">
+      <header class="cs-head">
+        <a class="cs-back reveal" href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
+        <p class="cs-kick reveal"><span class="ck-n">03</span><span class="ck-line" aria-hidden="true"></span><span class="ck-t">Kinjo &middot; Family organizer app</span></p>
+        <h1 class="cs-title reveal">One <em class="hero-serif">shared app</em> for family life</h1>
+        <p class="cs-lede reveal">I was the sole designer of Kinjo, a mobile app where families, couples and roommates manage groceries, chores, medicines and car care together. I partnered with the founder, who built the AI and software side.</p>
+        <ul class="cs-tags reveal" aria-label="Tags"><li>Startup</li><li>Mobile app</li><li>Family</li><li>2026</li></ul>
+      </header>
+
+      <div class="cs-cover reveal"><div class="cv cv-phones" style="--t:#eef1e1" role="img" aria-label="Three Kinjo screens: chores, the family home and medicine reminders"><span class="dev dev-phone cv-l"><img src="../assets/tiles/kj-b.webp" alt="" width="540" height="1168"></span><span class="dev dev-phone cv-c"><img src="../assets/tiles/kj-a.webp" alt="" width="540" height="1168"></span><span class="dev dev-phone cv-r"><img src="../assets/tiles/kj-c.webp" alt="" width="540" height="1168"></span></div></div>
+      </div>
+
+      <dl class="cs-meta reveal">
+        <div><dt>Role</dt><dd>Sole Product Designer</dd></div>
+        <div><dt>Timeline</dt><dd>3 months (Feb – Apr 2026)</dd></div>
+        <div><dt>Team</dt><dd>Me on design, and the founder on AI and software development</dd></div>
+        <div><dt>Tools</dt><dd>Figma, FigJam</dd></div>
+      </dl>
+
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="Case study sections">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#competitors">Competitive research</a></li>
+            <li><a href="#roles">Roles and permissions</a></li>
+            <li><a href="#flows">User flows</a></li>
+            <li><a href="#brand">Branding</a></li>
+            <li><a href="#ui">UI design</a></li>
+            <li><a href="#decisions">Design decisions</a></li>
+            <li><a href="#next">Next steps</a></li>
+          </ol>
+        </nav>
+
+        <div class="cs-content">
+          <section id="overview" class="cs-sec reveal">
+            <p class="eyebrow">Overview</p>
+            <h2>Household tasks are scattered</h2>
+            <p>Families juggle groceries, chores, medicine schedules and car services across notes apps, group chats and memory. Things slip: the milk nobody bought, the dose nobody remembered, the service that was due months ago.</p>
+            <p>Kinjo brings it all into one shared app. Everyone in the household sees the same lists in real time, and roles make it clear who manages what and who just helps out.</p>
+            <div class="iboxes fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /></svg></span><b>Grocery lists</b><p>Shared lists that sync in real time</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7" /> <path d="m8.5 8.5 7 7" /></svg></span><b>Medicine reminders</b><p>Schedules with reminders for the right person</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></svg></span><b>Car maintenance</b><p>Services due by date and by mileage</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg></span><b>Chores</b><p>Recurring tasks that reset on their own</p></div></div>
+            <h3 class="cs-h3">Who it's for</h3>
+            <div class="iboxes fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></span><b>Families</b><p>Parents and kids sharing a home, where parents set things up and kids help with chores.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span><b>Couples</b><p>Two people splitting groceries, bills and errands without a running group chat.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg></span><b>Shared households</b><p>Roommates who need fair, visible chores and one shopping list.</p></div></div>
+          </section>
+
+          <section id="competitors" class="cs-sec reveal">
+            <p class="eyebrow">Competitive research</p>
+            <h2>What other family apps miss</h2>
+            <p>I compared Kinjo&rsquo;s plan with four popular family apps: Cozi, Flatastic, Any.do Family and OurHome. Shared lists were everywhere, but none combined them with health and car care, or gave families real roles.</p>
+            <div class="split">
+              <div class="split-ai"><span class="split-tag">Common everywhere</span><ul><li>Shared family accounts</li><li>Real-time grocery lists</li><li>Basic chores</li></ul></div>
+              <div class="split-hr"><span class="split-tag">Kinjo's gap to fill</span><ul><li>Roles for Admin, Member and Child</li><li>Medicine reminders</li><li>Car services by date and mileage</li></ul></div>
+            </div>
+          </section>
+
+          <section id="roles" class="cs-sec reveal">
+            <p class="eyebrow">Roles and permissions</p>
+            <h2>Who can do what</h2>
+            <p>The person who creates a family becomes its admin automatically. Admins invite people by email and give each one a role, so a child can tick off chores without being able to change medicine schedules.</p>
+            <figure class="cs-fig"><div class="cmp-wrap"><table class="cmp"><thead><tr><th>Feature</th><th>Admin</th><th>Member</th><th>Child</th></tr></thead><tbody><tr><th scope="row">Family management</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck n" aria-label="No">✕</span></td><td><span class="ck n" aria-label="No">✕</span></td></tr><tr><th scope="row">Invite members</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck n" aria-label="No">✕</span></td><td><span class="ck n" aria-label="No">✕</span></td></tr><tr><th scope="row">Edit groceries</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck w" aria-label="Partial">!</span> <small>limited</small></td><td><small class="ckt">View only</small></td></tr><tr><th scope="row">Manage medicines</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck n" aria-label="No">✕</span></td><td><span class="ck n" aria-label="No">✕</span></td></tr><tr><th scope="row">Assign chores</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck n" aria-label="No">✕</span></td><td><span class="ck n" aria-label="No">✕</span></td></tr><tr><th scope="row">Complete chores</th><td><span class="ck n" aria-label="No">✕</span></td><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck y" aria-label="Yes">✓</span></td></tr><tr><th scope="row">Manage cars</th><td><span class="ck y" aria-label="Yes">✓</span></td><td><span class="ck w" aria-label="Partial">!</span> <small>limited</small></td><td><span class="ck n" aria-label="No">✕</span></td></tr><tr><th scope="row">Settings</th><td><small class="ckt">Full</small></td><td><small class="ckt">Personal</small></td><td><small class="ckt">None</small></td></tr></tbody></table></div>
+              <figcaption>Permission matrix: what each role can do in every module</figcaption></figure>
+          </section>
+
+          <section id="flows" class="cs-sec reveal">
+            <p class="eyebrow">User flows</p>
+            <h2>Mapping the app first</h2>
+            <p>I mapped the journeys for both sides of a family: the owner who sets everything up, and the members who join. Then I mapped each module from the home screen, so every task is one tap from home.</p>
+            <div class="uf fx"><div class="uf-flow"><span class="uf-h">Onboarding as a family owner</span><ol class="uf-steps"><li><span class="uf-s">Opens the app</span></li><li class="uf-br" style="--n:2"><em class="uf-or">or</em><div class="uf-col"><span class="uf-s">Signs up with email<small>name, password</small></span><span class="uf-s">Verifies email with a code</span></div><div class="uf-col"><span class="uf-s">Google, Apple or Facebook</span></div></li><li><span class="uf-s">Creates a profile</span></li><li class="uf-br" style="--n:2"><em class="uf-or">or</em><div class="uf-col"><span class="uf-s">Creates a family<small>becomes admin automatically</small></span><span class="uf-s">Invites members<small>email and role: Admin, Member or Child</small></span></div><div class="uf-col"><span class="uf-s">Joins a family<small>skippable</small></span></div></li><li><span class="uf-s">Lands on the home screen</span></li></ol></div><div class="uf-flow"><span class="uf-h">Joining as an invited member</span><ol class="uf-steps"><li><span class="uf-s">Receives an invite</span></li><li><span class="uf-s">Signs up<small>email, Google, Apple or Facebook</small></span></li><li><span class="uf-s">Joins with the family code</span></li><li><span class="uf-s">Lands on the home screen<small>sees only what their role allows</small></span></li></ol></div><div class="uf-flow"><span class="uf-h">Grocery lists</span><ol class="uf-steps"><li><span class="uf-s">Opens Groceries</span></li><li><span class="uf-s">Creates a list<small>sees who is active in real time</small></span></li><li><span class="uf-s">Adds an item<small>name, quantity, assignee (optional)</small></span></li><li><span class="uf-s">Marks it as purchased</span></li><li><span class="uf-s">Auto-suggest, reorder, filter and search</span></li></ol></div><div class="uf-flow"><span class="uf-h">Medicine reminders</span><ol class="uf-steps"><li><span class="uf-s">Opens Medicine reminders</span></li><li><span class="uf-s">Adds a medicine<small>dosage, frequency, start and end date</small></span></li><li><span class="uf-s">Assigns who it's for</span></li><li><span class="uf-s">That person marks it as taken</span></li></ol></div><div class="uf-flow"><span class="uf-h">Chores</span><ol class="uf-steps"><li><span class="uf-s">Opens Chores</span></li><li><span class="uf-s">Creates a chore<small>name, frequency, deadline</small></span></li><li><span class="uf-s">Assigns one or more members</span></li><li><span class="uf-s">Assignee marks it complete<small>the family is notified</small></span></li><li><span class="uf-s">Resets next cycle automatically</span></li></ol></div><div class="uf-flow"><span class="uf-h">Car maintenance</span><ol class="uf-steps"><li><span class="uf-s">Opens Car maintenance</span></li><li><span class="uf-s">Adds a car<small>up to 5: name, model, year, odometer, renewal dates</small></span></li><li><span class="uf-s">Sees every car on one screen</span></li><li><span class="uf-s">Opens a car<small>current odometer, upcoming services, history</small></span></li><li><span class="uf-s">Logs a service<small>odometer, service type, cost, receipt</small></span></li></ol></div></div>
+          </section>
+
+          <section id="brand" class="cs-sec reveal">
+            <p class="eyebrow">Branding</p>
+            <h2>The Kinjo brand</h2>
+            <p>I explored over thirty logo directions before landing on a nest of birds: a family gathered in one shared home, which is exactly what the app does. Fresh greens keep it calm and natural, and they turn into the color system for the whole product.</p>
+            <div class="kj-brand">
+              <figure class="kj-logo"><img src="../assets/kinjo/logo.webp" alt="Kinjo logo: four birds sitting together in a green nest" width="420" height="466"></figure>
+              <figure class="cs-fig kj-explore"><img class="cs-img" src="../assets/kinjo/logo-explore.webp" alt="Logo exploration board with more than thirty nest and bird logo variations" width="1235" height="910"><figcaption>Logo exploration in Figma</figcaption></figure>
+            </div>
+            <div class="kj-colors"><div class="kj-ramp"><p class="kj-rl">Green primary</p><div class="kj-steps"><span style="background:#D6EABE" title="Green primary 50 #D6EABE"><em>50</em></span><span style="background:#CAE4AB" title="Green primary 100 #CAE4AB"><em>100</em></span><span style="background:#B2D986" title="Green primary 200 #B2D986"><em>200</em></span><span style="background:#9ACD61" title="Green primary 300 #9ACD61"><em>300</em></span><span style="background:#83C13B" title="Green primary 400 #83C13B"><em>400</em></span><span style="background:#6BB516" title="Green primary 500 #6BB516"><em>500</em></span><span style="background:#5A9812" title="Green primary 600 #5A9812"><em>600</em></span><span style="background:#497B0F" title="Green primary 700 #497B0F"><em>700</em></span><span style="background:#385E0B" title="Green primary 800 #385E0B"><em>800</em></span><span style="background:#274108" title="Green primary 900 #274108"><em>900</em></span></div></div><div class="kj-ramp"><p class="kj-rl">Green secondary</p><div class="kj-steps"><span style="background:#E5F6D1" title="Green secondary 50 #E5F6D1"><em>50</em></span><span style="background:#DDF3C4" title="Green secondary 100 #DDF3C4"><em>100</em></span><span style="background:#CEEEAA" title="Green secondary 200 #CEEEAA"><em>200</em></span><span style="background:#BFE98F" title="Green secondary 300 #BFE98F"><em>300</em></span><span style="background:#B0E375" title="Green secondary 400 #B0E375"><em>400</em></span><span style="background:#A1DE5B" title="Green secondary 500 #A1DE5B"><em>500</em></span><span style="background:#87BA4C" title="Green secondary 600 #87BA4C"><em>600</em></span><span style="background:#6D973E" title="Green secondary 700 #6D973E"><em>700</em></span><span style="background:#54732F" title="Green secondary 800 #54732F"><em>800</em></span><span style="background:#3A5021" title="Green secondary 900 #3A5021"><em>900</em></span></div></div></div>
+          </section>
+
+          <section id="ui" class="cs-sec reveal">
+            <p class="eyebrow">UI design</p>
+            <h2>Calm, friendly and quick to use</h2>
+            <ul class="cs-list">
+              <li>A soft cream canvas with deep greens for actions, so the app feels warm instead of busy</li>
+              <li>Friendly illustrations on home and in headers, so each module is easy to recognize</li>
+              <li>The same list, tab and form patterns in every module, so learning one teaches you the rest</li>
+              <li>Large touch targets and clear states, for kids and grandparents too</li>
+            </ul>
+            <figure class="cs-fig"><div class="kj-lib">
+  <div class="kj-head"><img src="../assets/kinjo/logo.webp" alt="" width="44" height="49"><div><b>Kinjo design library</b><small>Shared components behind every module</small></div></div>
+  <div class="kj-grid">
+    <div class="kj-p kj-wide"><p class="kj-t">Buttons</p>
+      <div class="kj-row"><span class="kj-b">Get started</span><span class="kj-b kj-o">Get started</span><span class="kj-b kj-dis">Get started</span></div>
+      <div class="kj-row"><span class="kj-b kj-sm">Save</span><span class="kj-b kj-o kj-sm">Join a family</span><span class="kj-b kj-sm kj-dis">Save</span><span class="kj-b kj-sm kj-red">Yes, delete</span></div></div>
+    <div class="kj-p"><p class="kj-t">Input fields</p>
+      <label class="kj-in"><span>Full name</span><span class="kj-box">e.g. Michael Jordan</span></label>
+      <label class="kj-in"><span>Medicine name</span><span class="kj-box kj-focus">Biotin Gummies</span></label>
+      <label class="kj-in"><span>Password</span><span class="kj-box">At least 8 characters <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span></label></div>
+    <div class="kj-p"><p class="kj-t">Verification code</p>
+      <div class="kj-otp"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="kj-otp kj-otp-f"><i class="on">5</i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="kj-otp kj-otp-d"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>6</i></div></div>
+    <div class="kj-p"><p class="kj-t">Tabs and filters</p>
+      <div class="kj-tabs"><span class="on">Due today</span><span>Upcoming</span><span>Completed</span></div>
+      <div class="kj-chips"><span class="on">All</span><span>Assigned to you</span><span>Created by you</span></div>
+      <div class="kj-chips kj-freq"><span>One-time</span><span>Daily</span><span class="on">✓ Weekly</span><span>Monthly</span></div></div>
+    <div class="kj-p"><p class="kj-t">Selection and people</p>
+      <div class="kj-row kj-ctl"><span class="kj-cb"></span><span class="kj-cb on">✓</span><span class="kj-cb dim"></span><span class="kj-days"><i>Su</i><i>Mo</i><i class="on">We</i><i class="on">Th</i><i>Fr</i></span></div>
+      <div class="kj-ppl"><span><i class="kj-av" style="background:#c9a27e">S</i>Selena</span><span><i class="kj-av on" style="background:#8d6b52">S</i>Sobia</span><span><i class="kj-av kj-av-l">H</i>Henry</span><span><i class="kj-av kj-av-l">Y</i>Yourself</span></div></div>
+    <div class="kj-p kj-wide"><p class="kj-t">Bottom navigation</p>
+      <div class="kj-nav"><span class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Home</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>To-do</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/></svg>Chat</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span></div></div>
+  </div>
+</div><figcaption>The Kinjo design library, rebuilt live: buttons, inputs, verification code, tabs, filters, selection and navigation</figcaption></figure>
+            <h3 class="cs-h3">Onboarding and family setup</h3>
+            <div class="stack" data-stack tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kinjo onboarding screens">
+              <div class="stack-deck" style="aspect-ratio:1560/1000"><figure class="stack-card" data-cap="Welcome, sign up and email verification with a 6-digit code"><img src="../assets/kinjo/ob-1.webp" alt="Welcome, sign up and verify email screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="Email verified, login, and a home screen that invites you to create or join a family"><img src="../assets/kinjo/ob-2.webp" alt="Email verified, login and home screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="Create a family, get a shareable code, and land on your family&#x27;s home"><img src="../assets/kinjo/ob-3.webp" alt="Create family, family created and family home screens" width="1560" height="1000" draggable="false"></figure></div>
+              <div class="stack-bar"><button class="stack-btn" data-dir="-1" type="button" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+                <p class="stack-cap" aria-live="polite"></p><span class="stack-count"></span>
+                <button class="stack-btn" data-dir="1" type="button" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+            </div>
+            <h3 class="cs-h3">Chores</h3>
+            <div class="stack" data-stack tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kinjo chores screens">
+              <div class="stack-deck" style="aspect-ratio:1560/1000"><figure class="stack-card" data-cap="From an empty state to a list of chores, filtered by who they&#x27;re assigned to"><img src="../assets/kinjo/ch-1.webp" alt="Empty chores, chore list and assigned filter screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="The form adapts to frequency: a time for daily, days for weekly, a date for monthly"><img src="../assets/kinjo/ch-2.webp" alt="Add chore sheet for daily, weekly and monthly chores" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="Due today, upcoming and completed: one glance shows what&#x27;s left"><img src="../assets/kinjo/ch-3.webp" alt="Upcoming, completed and created-by-you chore screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="Edit and delete live in a bottom sheet, with a clear confirmation before deleting"><img src="../assets/kinjo/ch-4.webp" alt="Chore actions, delete confirmation and edit chore screens" width="1560" height="1000" draggable="false"></figure></div>
+              <div class="stack-bar"><button class="stack-btn" data-dir="-1" type="button" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+                <p class="stack-cap" aria-live="polite"></p><span class="stack-count"></span>
+                <button class="stack-btn" data-dir="1" type="button" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+            </div>
+            <h3 class="cs-h3">Medicine reminders</h3>
+            <div class="stack" data-stack tabindex="0" role="region" aria-roledescription="carousel" aria-label="Kinjo medicine reminder screens">
+              <div class="stack-deck" style="aspect-ratio:1560/1000"><figure class="stack-card" data-cap="Add a medicine with dosage, dates, frequency and who it&#x27;s for"><img src="../assets/kinjo/md-1.webp" alt="Empty reminders, create reminder and reminder list screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="The same edit and delete pattern as chores, so it feels familiar"><img src="../assets/kinjo/md-2.webp" alt="Reminder actions, delete confirmation and edit reminder screens" width="1560" height="1000" draggable="false"></figure><figure class="stack-card" data-cap="Assigned people mark a dose as taken, and it moves to completed"><img src="../assets/kinjo/md-3.webp" alt="Reminder list, assigned filter and completed reminder screens" width="1560" height="1000" draggable="false"></figure></div>
+              <div class="stack-bar"><button class="stack-btn" data-dir="-1" type="button" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+                <p class="stack-cap" aria-live="polite"></p><span class="stack-count"></span>
+                <button class="stack-btn" data-dir="1" type="button" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+            </div>
+          </section>
+
+          <section id="decisions" class="cs-sec reveal">
+            <p class="eyebrow">Design decisions</p>
+            <h2>Key design decisions</h2>
+            <div class="nbox fx"><div><span class="nbox-n">01</span><b>Forms that adapt</b><p>Choosing daily asks for a time, weekly for days, and monthly for a date, so people only see the fields they need.</p></div><div><span class="nbox-n">02</span><b>One pattern everywhere</b><p>Due today, Upcoming and Completed tabs, plus All, Assigned to you and Created by you filters, work the same in every module.</p></div><div><span class="nbox-n">03</span><b>Bottom sheets, not new pages</b><p>Adding, editing and deleting happen in a sheet over the list, so you never lose your place.</p></div><div><span class="nbox-n">04</span><b>Assign by face</b><p>Family members appear as avatars, so assigning a chore or a dose takes one tap.</p></div><div><span class="nbox-n">05</span><b>Empty states that guide</b><p>Every empty screen explains what goes there and how to add the first item.</p></div><div><span class="nbox-n">06</span><b>Safe deletes and easy joining</b><p>Deleting always asks first, and a short family code lets anyone join without hunting for an email.</p></div></div>
+          </section>
+
+          <section id="next" class="cs-sec reveal">
+            <p class="eyebrow">Next steps</p>
+            <h2>What&rsquo;s next</h2>
+            <div class="nbox fx"><div><span class="nbox-n">01</span><b>Family messages</b><p>A shared group chat inside each family, once the first four modules are live.</p></div><div><span class="nbox-n">02</span><b>Prescription scanning</b><p>Scan a prescription and the medicine schedule fills itself in.</p></div><div><span class="nbox-n">03</span><b>Meal planner</b><p>Plan the week's meals and send the ingredients straight to the grocery list.</p></div><div><span class="nbox-n">04</span><b>Smarter car reminders</b><p>Regular odometer check-ins, so services are reminded by mileage as well as time.</p></div></div>
+          </section>
+        </div>
+      </div>
+      <a class="cs-next reveal" href="home-care.html">
+        <span class="eyebrow">Next project</span>
+        <span class="cs-next-title">Home Care Manager <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </article>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <div class="container sf-bar">
+      <span class="sf-copyright">&copy; 2026 Javeria Syed</span>
+      <ul class="sf-icons">
+        <li><a href="mailto:javeriasyed12@gmail.com" aria-label="Email me" title="javeriasyed12@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a></li>
+        <li data-link="linkedin"><a href="https://www.linkedin.com/in/javeria-syed-492702210" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li data-link="behance"><a href="https://www.behance.net/javeriasyed" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 5.2c.8 0 1.5.1 2.1.2.6.1 1.1.3 1.6.6.4.3.8.7 1 1.2.2.5.3 1.1.3 1.8 0 .8-.2 1.4-.5 1.9-.4.5-.9.9-1.6 1.3.9.3 1.6.8 2.1 1.4.5.7.7 1.5.7 2.4 0 .8-.2 1.4-.5 2-.3.6-.7 1-1.3 1.4-.5.4-1.2.6-1.9.8-.7.2-1.4.3-2.1.3H0V5.2h7.8zm-.5 5.4c.6 0 1.2-.2 1.6-.5.4-.3.6-.8.6-1.5 0-.4-.1-.7-.2-.9-.1-.2-.3-.4-.5-.6-.2-.1-.5-.2-.8-.3-.3-.1-.6-.1-1-.1H3.4v3.9h3.9zm.2 5.7c.4 0 .7 0 1-.1.3-.1.6-.2.9-.4.2-.2.4-.4.6-.7.1-.3.2-.7.2-1.1 0-.9-.2-1.5-.7-1.9-.5-.4-1.2-.6-2-.6H3.4v4.8h4.1zM16.7 16.2c.5.5 1.2.7 2.1.7.7 0 1.2-.2 1.7-.5.5-.3.7-.7.8-1h2.6c-.4 1.3-1.1 2.2-1.9 2.8-.8.6-1.9.8-3.1.8-.9 0-1.6-.1-2.3-.4-.7-.3-1.3-.7-1.7-1.2-.5-.5-.8-1.1-1.1-1.8-.3-.7-.4-1.5-.4-2.3 0-.8.1-1.5.4-2.2.3-.7.6-1.3 1.1-1.8.5-.5 1.1-.9 1.7-1.2.7-.3 1.4-.4 2.3-.4.9 0 1.7.2 2.4.5.7.4 1.2.8 1.7 1.4.4.6.8 1.3 1 2 .2.8.3 1.5.2 2.4h-7.7c0 .9.3 1.7.8 2.2zm3.4-5.6c-.4-.4-1-.6-1.8-.6-.5 0-.9.1-1.2.3-.3.2-.6.4-.8.6-.2.2-.3.5-.4.8-.1.3-.1.5-.1.7h4.8c-.1-.8-.4-1.4-.5-1.8zM15.4 6.3h6v1.5h-6z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../main.js?v=20261220a9"></script>
+  <script src="../case.js?v=20261220a9"></script>
+</body>
+</html>
