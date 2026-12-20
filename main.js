@@ -315,7 +315,7 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
       if (!c) return;
       e.preventDefault();                                   // no fake hover, no delayed click
       if (c.classList.contains('is-on')) c.click();         // second tap: open (or the NDA shake)
-      else pick(c);
+      else { pick(c); document.dispatchEvent(new CustomEvent('boxtap', { detail: [].indexOf.call(stageT.querySelectorAll('.ac'), c) })); }
     }, { passive: false });
   }
   if (amCard) amCard.querySelector('.am-go').addEventListener('click', function (e) {
@@ -526,6 +526,15 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
     card.addEventListener('focus', function () { playHover(i); });
   });
 
+  // phones: a tap on a card plays the card's note plus the soft click
+  document.addEventListener('boxtap', function (e) { unlocked = true; lastCard = -1; playHover(e.detail); tapTick(); });
+  function tapTick() {
+    if (!on) return;
+    var c = audio(), t = c.currentTime + 0.003, o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.035);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.08);
+  }
   document.addEventListener('sfxchange', function (e) { on = e.detail; });
 })();
 
