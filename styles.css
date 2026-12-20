@@ -2759,3 +2759,4 @@ html.needs-enter .tn-sig{animation-play-state:paused}
 .ld.is-ready .ld-go{translate:-50% -6px}
 .ld-sound{flex:none}
 .ld-sound:focus-visible{outline:1px solid rgba(201,156,124,.45);outline-offset:4px}
+.lid-label:not(.on){transition-delay:0s!important}

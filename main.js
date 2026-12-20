@@ -210,6 +210,7 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
   }
   function hide() {
     if (label) label.classList.remove('on');
+    if (lidL) lidL.classList.remove('on', 'swap');
     var view = arch.querySelector('.arch-view');
     if (view) view.classList.remove('on');
   }
@@ -302,7 +303,7 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
     setTimeout(function () {
       stage.classList.remove('is-closed', 'unlocking');
       var first = stage.querySelector('a.ac');
-      if (first && document.activeElement === lock) setTimeout(function () { first.focus({ preventScroll: true }); }, 1400);
+      if (first && document.activeElement === lock && lock.matches(':focus-visible')) setTimeout(function () { first.focus({ preventScroll: true }); }, 1400);
     }, reduce ? 0 : 380);
   };
   // tap the lid (or press Escape) to close the box again
