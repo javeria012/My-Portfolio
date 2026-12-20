@@ -2851,3 +2851,15 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 @media (min-width:1101px){.tstack{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:10px!important}.tstack li{padding:16px 12px!important}}
 /* touch screens: never fade the cards' 3D edge layers; Safari then draws the cards as flat slabs */
 @media (hover:none){.ac-slab,.arch-iso .ac .ac-slab{opacity:1!important}}
+/* ===== Touch screens: a simpler, Safari-safe card =====
+   Each card's face sits only half a pixel in front of its stacked edge layers; iPhone Safari's depth sorting
+   isn't that precise and draws the edges on top (a blank copper slab). On touch screens: face only, with a
+   drawn edge, no faded layers, and the cards ignore touch so they can't get a stuck hover glow. */
+@media (hover:none){
+  .arch-stage .ac-slab{display:none!important}
+  .arch-stage .ac-face{will-change:auto!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 0 2px color-mix(in srgb,var(--glow) 70%,#1a120d)!important}
+  .arch-stage .ac-face::before{display:none!important}
+  .arch-stage .ac{pointer-events:none!important}
+  .arch-stage.hit:not(.is-closed) .ac{pointer-events:auto!important}
+  .arch-iso:has(.ac.is-on) .ac:not(.is-on) .ac-face{filter:brightness(.62)}
+}
