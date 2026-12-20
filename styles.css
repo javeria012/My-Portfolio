@@ -2760,3 +2760,5 @@ html.needs-enter .tn-sig{animation-play-state:paused}
 .ld-sound{flex:none}
 .ld-sound:focus-visible{outline:1px solid rgba(201,156,124,.45);outline-offset:4px}
 .lid-label:not(.on){transition-delay:0s!important}
+/* arrival cover from the archive box: present from the first paint, then fades */
+html.pc-arrive body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;background:#110d0b;animation:pcVeil .7s .12s ease forwards}

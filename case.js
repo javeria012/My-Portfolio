@@ -79,14 +79,4 @@ document.querySelectorAll('[data-stack]').forEach(st => {
   groups.forEach(g => io.observe(g));
 })();
 
-/* ===== Arriving from the archive box: fade out of the card's colour ===== */
-(function () {
-  var pd = null;
-  try { pd = sessionStorage.getItem('pcWipe'); sessionStorage.removeItem('pcWipe'); } catch (e) {}
-  if (!pd || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var v = document.createElement('div');
-  v.className = 'pc-veil';
-  v.style.setProperty('--pd', pd);
-  document.body.appendChild(v);
-  v.addEventListener('animationend', function () { v.remove(); });
-})();
+/* Arriving from the archive box: the fade-in cover is set up in each page's <head> (html.pc-arrive), so it is there from the first paint */
