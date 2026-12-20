@@ -2908,3 +2908,11 @@ html.dark body.pc-cb,html.dark body.pc-cb *{cursor:url(assets/cursor/cb.png) 7 6
 .wf-count{margin-right:0!important}
 @media (max-width:1000px){.wf-arr{width:46px;height:46px}.wf-arr-l{left:-14px}.wf-arr-r{right:-14px}}
 @media (max-width:860px){.wf-head{min-height:0;margin-bottom:18px}.wf-d{font-size:15.5px}.wf-arr{width:44px;height:44px;top:auto;bottom:-62px;translate:none}.wf-arr-l{left:0}.wf-arr-r{right:0}.wf-ctl{margin-top:18px!important;min-height:44px}}
+
+/* Box opening: fade each card's layers, not the card itself. Opacity on the 3D card flattened it,
+   so the thick edge only appeared after the fade finished. */
+.arch-stage.is-closed .ac{opacity:1!important}
+.arch-stage.is-closed .ac>.ac-face,.arch-stage.is-closed .ac>.ac-slab{opacity:0;transition:opacity .4s calc(300ms + var(--i) * 60ms)}
+.arch-stage:not(.is-closed) .ac>.ac-face,.arch-stage:not(.is-closed) .ac>.ac-slab{animation:acLayersIn .3s ease-out calc(880ms + var(--i) * 110ms) backwards}
+@keyframes acLayersIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.arch-stage .ac>.ac-face,.arch-stage .ac>.ac-slab{animation:none!important}}
