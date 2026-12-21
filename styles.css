@@ -2998,3 +2998,23 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 /* a case study with no cover: keep the meta row close to the intro */
 .pc-hero:not(:has(.cs-cover)) + .cs-meta{margin-top:8px!important}
 .pc-hero:not(:has(.cs-cover)){padding-bottom:24px!important}
+
+/* learning path: three connected steps, frameworks > training > design */
+.lp{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative;counter-reset:none}
+.lp::before{content:"";position:absolute;left:28px;right:calc(33.333% - 28px);top:28px;height:2px;background:linear-gradient(90deg,rgba(243,233,223,.18),rgba(255,138,61,.7));border-radius:2px}
+.lp-s{position:relative;padding:0 8px 0 0}
+.lp-node{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#1b1615;border:1px solid rgba(243,233,223,.14);color:#f3e9df;box-shadow:0 0 0 6px #100c0b}
+.lp-node svg{width:24px;height:24px}
+.lp-end .lp-node{background:linear-gradient(180deg,#ff9a52,#e2531a);border-color:transparent;color:#fff;box-shadow:0 0 0 6px #100c0b,0 0 30px rgba(255,122,47,.45)}
+.lp-n{display:block;margin:22px 0 8px;font-size:12px;letter-spacing:.12em;color:rgba(243,233,223,.4);font-variant-numeric:tabular-nums}
+.lp-s b{display:block;font-size:18px;font-weight:500;line-height:1.35;color:#f3e9df;margin-bottom:8px}
+.lp-s p{margin:0!important;font-size:15px;line-height:1.6;color:rgba(243,233,223,.6)}
+.lp-end b{color:#ffb27a}
+@media (max-width:760px){
+.lp{grid-template-columns:1fr;gap:28px}
+.lp::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:linear-gradient(180deg,rgba(243,233,223,.18),rgba(255,138,61,.7))}
+.lp-s{display:grid;grid-template-columns:56px 1fr;column-gap:18px}
+.lp-node{grid-row:1/span 3}
+.lp-n{margin:4px 0 6px}
+}
+@media (max-width:760px){.lp::before{display:none}.lp-s:not(:last-child)::after{content:"";position:absolute;left:27px;top:56px;bottom:-28px;width:2px;background:linear-gradient(180deg,rgba(243,233,223,.18),rgba(255,138,61,.6))}}
