@@ -722,3 +722,42 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
   ld.querySelector('.ld-sound').addEventListener('click', function () { enter(true); });
   ld.querySelector('.ld-quiet').addEventListener('click', function () { enter(false); });
 })();
+
+/* Smooth wheel scrolling (desktop mouse/trackpad). Uses the real page scroll, so sticky bits,
+   reveals and anchors all keep working. Phones and reduced-motion keep native scrolling. */
+(function () {
+  if (!window.requestAnimationFrame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var root = document.documentElement, cur = scrollY, tgt = scrollY, raf = 0, last = 0;
+  var maxY = function () { return root.scrollHeight - innerHeight; };
+  var go = function (y) { try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); } };
+  function loop(now) {
+    var dt = Math.min(64, now - (last || now - 16)); last = now;
+    cur += (tgt - cur) * (1 - Math.exp(-dt / 95));      // eased glide, same feel at 60 and 120 Hz
+    if (Math.abs(tgt - cur) < 0.4) { cur = tgt; go(cur); raf = 0; last = 0; return; }
+    go(cur); raf = requestAnimationFrame(loop);
+  }
+  // let inner scroll areas (menus, code blocks, side lists) scroll on their own
+  function innerScroller(el, dy) {
+    for (; el && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      var oy = getComputedStyle(el).overflowY;
+      if (oy !== 'auto' && oy !== 'scroll') continue;
+      if ((dy > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (dy < 0 && el.scrollTop > 0)) return true;
+    }
+    return false;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.defaultPrevented || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (getComputedStyle(document.body).overflowY === 'hidden' || getComputedStyle(root).overflowY === 'hidden') return;
+    var dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+    if (innerScroller(e.target, dy)) return;
+    e.preventDefault();
+    if (!raf) cur = tgt = scrollY;
+    tgt = Math.max(0, Math.min(maxY(), tgt + dy));
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: false });
+  // keyboard, scrollbar drag, anchor jumps: follow whatever the page did
+  window.addEventListener('scroll', function () { if (!raf) cur = tgt = scrollY; }, { passive: true });
+  window.addEventListener('resize', function () { tgt = Math.min(tgt, maxY()); });
+})();
