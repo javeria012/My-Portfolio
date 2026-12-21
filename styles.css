@@ -2916,3 +2916,7 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 /* back from a case study: the box is already open, so the cards just sit there (no staggered replay) */
 .arch-stage.is-back .ac{opacity:1!important;animation:none!important;transition:none!important}
 .arch-stage.is-back .ac>.ac-face,.arch-stage.is-back .ac>.ac-slab{animation:none!important;opacity:1!important}
+
+/* smoother card edge: 12 fine layers (0.85px apart) blend from bright to dark, so corners and long edges read as one solid rim */
+.arch-stage .ac-slab{background:color-mix(in srgb,var(--glow) var(--m,60%),#120c09)!important;
+  transform:translateY(calc(-1 * var(--lift))) translateZ(calc(var(--k,1) * -.85px))!important}
