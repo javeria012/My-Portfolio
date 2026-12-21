@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261221a6">
+  <link rel="stylesheet" href="styles.css?v=20261221a7">
   <script>try{if(!sessionStorage.getItem('entered'))document.documentElement.classList.add('needs-enter')}catch(e){}</script>
 </head>
 <body class="about-page">
@@ -345,7 +345,7 @@
   </footer>
 
 
-  <script src="main.js?v=20261221a6"></script>
+  <script src="main.js?v=20261221a7"></script>
   <script>
     // My workflow: step-by-step, fully user controlled, with sound
     (() => {
@@ -366,7 +366,7 @@
       let ctx = null, out = null, on = true, unlocked = false;
       try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
       document.addEventListener('sfxchange', e => { on = e.detail; });
-      const ac = () => { if (!ctx) { ctx = window.sfxCtx ? window.sfxCtx() : new AC(); out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+      const ac = () => { if (!ctx) { ctx = window.sfxCtx ? window.sfxCtx() : new AC(); out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination); } if (ctx.state === 'suspended') ctx.resume(); return ctx; };
       const ok = () => on && AC && (unlocked || (window.sfxCtx && window.sfxCtx().state === 'running'));
       function tone(f, t, peak, a, d, type = 'sine', f2) {
         const c = ac(), o = c.createOscillator(), g = c.createGain();
@@ -382,17 +382,15 @@
         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
         n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t + dur + .02);
       }
-      const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];   // rises with each step
-      const sfx = {
+            const sfx = {   // Minimal pack: tiny, quiet taps with no melody
         step(i, dir) { if (!ok()) return; const t = ac().currentTime + .01;
-          hiss(t, .22, dir < 0 ? 2200 : 700, dir < 0 ? 700 : 2200, .05);
-          tone(scale[i], t + .05, .06, .006, .7); tone(scale[i] * 2, t + .05, .012, .004, .3); },
-        key() { if (!ok()) return; const t = ac().currentTime;
-          for (let k = 0; k < 3; k++) { const tk = t + k * .055 + Math.random() * .02; hiss(tk, .025, 3500, 2600, .05); tone(1800 + Math.random() * 400, tk, .012, .001, .02, 'square'); } },
-        pop() { if (!ok()) return; const t = ac().currentTime; tone(420, t, .07, .004, .12, 'sine', 900); },
-        ding() { if (!ok()) return; const t = ac().currentTime; tone(1046.5, t, .05, .005, .5); tone(1567.98, t + .09, .045, .005, .7); },
-        bump() { if (!ok()) return; const t = ac().currentTime; tone(220, t, .06, .004, .12, 'sine', 160); },
-        done() { if (!ok()) return; const t = ac().currentTime + .05; [659.25, 783.99, 987.77, 1318.51].forEach((f, k) => { tone(f, t + k * .11, .055, .01, 1.1); tone(f * 2, t + k * .11, .01, .005, .4); }); }
+          const a = dir < 0 ? 1318.51 : 1046.5, b = dir < 0 ? 1046.5 : 1318.51;
+          tone(a, t, .03, .003, .05); tone(b, t + .05, .025, .003, .07); },
+        key() { if (!ok()) return; hiss(ac().currentTime, .012, 5000, 4000, .02); },
+        pop() { if (!ok()) return; tone(1900, ac().currentTime, .022, .002, .03, 'sine', 1500); },
+        ding() { if (!ok()) return; const t = ac().currentTime; tone(880, t, .03, .004, .1); tone(1318.51, t + .08, .03, .004, .15); },
+        bump() { if (!ok()) return; tone(420, ac().currentTime, .05, .002, .06, 'sine', 260); },
+        done() { if (!ok()) return; const t = ac().currentTime + .05; [880, 1318.51, 1760].forEach((f, k) => tone(f, t + k * .09, .035, .004, .14)); }
       };
       const unlock = () => { unlocked = true; };
       wf.addEventListener('pointerdown', unlock, true); wf.addEventListener('keydown', unlock, true);

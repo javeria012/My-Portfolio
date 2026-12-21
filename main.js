@@ -491,25 +491,32 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
     tone(freq * 2.01, t, vol * 0.28, 0.008, 0.6, 'sine');
   }
 
+  // Minimal pack: tiny, quiet taps with no melody
+  function blip(f, t, peak, a, dcy, f2) {
+    var c = audio(), o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + dcy);
+    env(g, t, peak, a, dcy); o.connect(g); g.connect(master); o.start(t); o.stop(t + a + dcy + 0.05);
+  }
+  function hiss(t, dur, type, from, to, vol) {
+    var c = audio(), n = noise(dur), f = c.createBiquadFilter(), g = c.createGain();
+    f.type = type; f.Q.value = type === 'bandpass' ? 0.9 : 0.7; f.frequency.setValueAtTime(from, t); if (to) f.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (to ? dur * 0.45 : 0.002)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f); f.connect(g); g.connect(master); n.start(t); n.stop(t + dur + 0.02);
+  }
   function playOpen() {
     if (!on) return;
     var t = audio().currentTime + 0.02;
-    latch(t);
-    whoosh(t + 0.32, 1.1);
-    // warm major arpeggio as the cards rise
-    chime(659.25, t + 0.95, 0.07); chime(830.61, t + 1.12, 0.06); chime(987.77, t + 1.29, 0.055);
+    hiss(t, 0.02, 'highpass', 3000, 0, 0.08);           // latch tap
+    hiss(t + 0.1, 0.5, 'bandpass', 600, 2400, 0.04);    // soft swoosh up
+    blip(880, t + 0.55, 0.035, 0.004, 0.12);            // settle
   }
-  // one note per card (pentatonic, so any sweep sounds nice)
-  var notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
   var lastCard = -1, lastAt = 0;
   function playHover(i) {
     if (!on || !unlocked) return;
     var now = performance.now();
     if (i === lastCard && now - lastAt < 400) return;
     lastCard = i; lastAt = now;
-    var t = audio().currentTime + 0.005, f = notes[i % notes.length];
-    tone(f, t, 0.045, 0.004, 0.22, 'sine');
-    tone(f * 3, t, 0.008, 0.002, 0.08, 'triangle');
+    blip(1900 + i * 40, audio().currentTime + 0.005, 0.025, 0.002, 0.03, 1500);
   }
 
   // open: listen in the capture phase, before the box's own handler removes the closed state
@@ -530,10 +537,8 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
   document.addEventListener('boxtap', function (e) { unlocked = true; lastCard = -1; playHover(e.detail); tapTick(); });
   function tapTick() {
     if (!on) return;
-    var c = audio(), t = c.currentTime + 0.003, o = c.createOscillator(), g = c.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.035);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.08);
+    var t = audio().currentTime + 0.003;
+    blip(1200, t, 0.05, 0.001, 0.025, 700); hiss(t, 0.008, 'highpass', 4000, 0, 0.04);
   }
   document.addEventListener('sfxchange', function (e) { on = e.detail; });
 })();
@@ -552,16 +557,16 @@ document.querySelectorAll('.sf-copy').forEach(function (btn) {
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
-  function tick(soft) {
-    var c = audio(), t = c.currentTime + 0.003;
+  function tick(soft) {   // Minimal pack: a crisp little tap
+    var c = audio(), t = c.currentTime + 0.003, k = soft ? 0.6 : 1;
     var o = c.createOscillator(), g = c.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.035);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(soft ? 0.035 : 0.06, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.08);
-    var len = Math.floor(c.sampleRate * 0.012), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    o.type = 'sine'; o.frequency.setValueAtTime(1200, t); o.frequency.exponentialRampToValueAtTime(700, t + 0.026);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05 * k, t + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.026);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.06);
+    var len = Math.floor(c.sampleRate * 0.008), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
     for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     var n = c.createBufferSource(), hp = c.createBiquadFilter(), g2 = c.createGain();
-    n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 2500; g2.gain.value = soft ? 0.04 : 0.07;
+    n.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 4000; g2.gain.value = 0.04 * k;
     n.connect(hp); hp.connect(g2); g2.connect(out); n.start(t);
   }
   document.addEventListener('click', function (e) {
@@ -612,10 +617,12 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
     try { on = localStorage.getItem('boxSound') !== 'off'; } catch (e) {}
     if (!AC || !on) return;
     var x = window.sfxCtx(); if (x.state === 'suspended') x.resume();
-    var t = x.currentTime, o = x.createOscillator(), g = x.createGain();
-    o.type = 'triangle'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(110, t + .16);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .2);
-    o.connect(g); g.connect(x.destination); o.start(t); o.stop(t + .22);
+    [0, .1].forEach(function (dt) {   // Minimal pack: two soft low taps, "locked"
+      var t = x.currentTime + dt, o = x.createOscillator(), g = x.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(260, t + .06);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.06, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + .07);
+      o.connect(g); g.connect(x.destination); o.start(t); o.stop(t + .1);
+    });
   };
   c.setAttribute('data-sfx-self', '');
   c.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); no(); });
@@ -643,15 +650,6 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
     lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500; lp.Q.value = .4;
     breeze = ctx.createGain(); breeze.gain.value = 0;
     src.connect(lp); lp.connect(breeze); breeze.connect(out); src.start();
-  }
-  function bell(x) {
-    var t = ctx.currentTime, f = notes[Math.min(notes.length - 1, Math.floor(x / innerWidth * notes.length))];
-    [[f, .022, 2.2], [f * 2, .006, 1.2]].forEach(function (p) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = p[0];
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(p[1], t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + p[2]);
-      o.connect(g); g.connect(out); o.start(t); o.stop(t + p[2] + .05);
-    });
   }
   function settle() {   // let the breeze fade out smoothly when the mouse stops
     level *= .9;
@@ -705,11 +703,11 @@ document.querySelectorAll('.ac-nda, .al-nda').forEach(function (c) {
   function chime() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     var c = window.sfxCtx(), t = c.currentTime + .03;
-    [523.25, 659.25, 783.99, 1046.5].forEach(function (f, k) {
+    [[880, .1], [1318.51, .18]].forEach(function (n, k) {   // Minimal pack: a two-note "ready"
       var o = c.createOscillator(), g = c.createGain(), tt = t + k * .09;
-      o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime(.06, tt + .015); g.gain.exponentialRampToValueAtTime(.0001, tt + 1.3);
-      o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + 1.4);
+      o.type = 'sine'; o.frequency.value = n[0];
+      g.gain.setValueAtTime(.0001, tt); g.gain.exponentialRampToValueAtTime(.045, tt + .004); g.gain.exponentialRampToValueAtTime(.0001, tt + n[1]);
+      o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + n[1] + .05);
     });
   }
   function enter(withSound) {
