@@ -2912,3 +2912,7 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
 .arch-stage:not(.is-closed) .ac>.ac-face,.arch-stage:not(.is-closed) .ac>.ac-slab{animation:acLayersIn .3s ease-out calc(880ms + var(--i) * 110ms) backwards}
 @keyframes acLayersIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.arch-stage .ac>.ac-face,.arch-stage .ac>.ac-slab{animation:none!important}}
+
+/* back from a case study: the box is already open, so the cards just sit there (no staggered replay) */
+.arch-stage.is-back .ac{opacity:1!important;animation:none!important;transition:none!important}
+.arch-stage.is-back .ac>.ac-face,.arch-stage.is-back .ac>.ac-slab{animation:none!important;opacity:1!important}

@@ -397,7 +397,8 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
     if (lock && front) place();
     requestAnimationFrame(function () { still.forEach(function (el) { el.style.transition = ''; }); });
   } else {
-    stage.classList.add('is-armed');       // coming back from a case study: stays open
+    // coming back from a case study: stays open, cards already in place (no entrance replay)
+    stage.classList.add('is-armed', 'is-back', 'in');
   }
   var open = function () {
     if (!stage.classList.contains('is-closed') || stage.classList.contains('unlocking')) return;
@@ -411,6 +412,7 @@ document.querySelectorAll('.card-cover-vid video').forEach(v => {
   // tap the lid (or press Escape) to close the box again
   var close = function () {
     if (stage.classList.contains('is-closed')) return;
+    stage.classList.remove('is-back');
     stage.classList.add('closing', 'is-closed');
     if (lock && front) { setTimeout(place, 50); setTimeout(place, reduce ? 0 : 1900); }
     setTimeout(function () { stage.classList.remove('closing'); }, reduce ? 0 : 1950);
