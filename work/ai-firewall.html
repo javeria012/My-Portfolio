@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Firewall · Javeria Syed</title>
+  <meta name="claude:search" content="A high-level UX case study for an AI firewall, a B2B security platform that checks prompts between staff and AI tools: the industry, the problem, how it was solved and the designer&rsquo;s role. Shared under NDA without screens.">
+  <meta name="description" content="Case study: designing the UX/UI of an AI firewall that keeps company data safe in AI tools, by Javeria Syed. Shared at a high level under NDA.">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#110d0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261221c1">
+  <script>try{if(sessionStorage.getItem('pcWipe')){sessionStorage.removeItem('pcWipe');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pc-arrive')}}catch(e){}</script>
+  <script>try{if(!sessionStorage.getItem('entered'))document.documentElement.classList.add('needs-enter')}catch(e){}</script>
+</head>
+<body class="cs-page pc pc-cb" style="--pc:#4fc38a;--pd:#0b2a1d;--pi:#1f8a5a;--pt:#e3f4ea">
+  <div class="ld" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="ld-in">
+      <svg class="ld-sig" viewBox="0 -14 232 96" aria-hidden="true"><text x="6" y="52">Javeria</text><path d="M148.5 48.5 C156 55, 163 57, 172 53 C186 47, 206 45, 228 46"/></svg>
+      <p class="ld-role">Product designer &middot; UX/UI</p>
+      <div class="ld-prog" aria-hidden="true"><i></i><span>0%</span></div>
+      <div class="ld-go">
+        <button class="ld-sound" type="button" data-sfx-self><span class="ld-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Enter with sound</button>
+        <button class="ld-quiet" type="button" data-sfx-self>Enter quietly</button>
+        <p class="ld-note">The site has soft sounds. You can switch them off anytime from the top bar.</p>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Floating nav ===== -->
+  <header class="tn-wrap">
+    <nav class="tn" aria-label="Main">
+      <a href="../index.html" class="tn-logo" aria-label="Javeria Syed, home"><span class="tn-sig" aria-hidden="true"><svg viewBox="0 -14 232 96" width="146" height="60"><text x="6" y="52">Javeria</text><path d="M148.5 48.5 C156 55, 163 57, 172 53 C186 47, 206 45, 228 46"/></svg></span></a>
+      <ul class="tn-links" id="tn-links">
+        <li class="tn-hl" aria-hidden="true"></li>
+        <li><a href="../index.html#work" class="is-current" aria-current="page">Work</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li class="tn-m-cta"><a href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk</a></li>
+      </ul>
+      <div class="tn-actions">
+        <button class="tn-sound" type="button" aria-pressed="true" aria-label="Sound is on. Turn sound off" title="Sound on" data-sfx-self><span class="tn-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <a class="tn-cta" href="mailto:javeriasyed12@gmail.com">Let&rsquo;s talk<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="tn-toggle" type="button" aria-expanded="false" aria-controls="tn-links" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <article class="cs container">
+
+      <div class="pc-hero">
+      <header class="cs-head">
+        <a class="cs-back reveal" href="../index.html#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>All work</a>
+        <p class="cs-kick reveal"><span class="ck-n">05</span><span class="ck-line" aria-hidden="true"></span><span class="ck-t">10Pearls &middot; AI security platform</span><span class="nda-wrap"><button class="nda-lock" type="button" aria-expanded="false" aria-controls="nda-pop" aria-label="Under NDA: what changed on this page"><svg viewBox="0 0 40 44" width="30" height="33" aria-hidden="true"><defs><linearGradient id="ndaS" x1="0" x2="1"><stop offset="0" stop-color="#7d5a3e"/><stop offset=".45" stop-color="#f1d3ad"/><stop offset="1" stop-color="#8a6446"/></linearGradient><linearGradient id="ndaB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6c49c"/><stop offset=".5" stop-color="#b98a60"/><stop offset="1" stop-color="#7a5536"/></linearGradient><linearGradient id="ndaH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M11 20v-6a9 9 0 0 1 18 0v6" fill="none" stroke="url(#ndaS)" stroke-width="5" stroke-linecap="round"/><rect x="5" y="18" width="30" height="23" rx="7" fill="#5e3f28"/><rect x="5" y="17" width="30" height="22" rx="7" fill="url(#ndaB)"/><rect x="8" y="19" width="24" height="7" rx="3.5" fill="url(#ndaH)"/><circle cx="20" cy="27" r="3.2" fill="#4a3020"/><rect x="18.6" y="28" width="2.8" height="6" rx="1.4" fill="#4a3020"/></svg><span>NDA</span></button><span class="nda-pop" id="nda-pop" role="note"><b>Under NDA.</b> Shared at a high level, with permission. The client, product name, screens and data are left out.</span></span></p>
+        <h1 class="cs-title reveal">Protecting Company Data <em class="hero-serif">in AI Tools</em></h1>
+        <p class="cs-lede reveal">At 10Pearls, I worked on the UX/UI of an AI firewall: a platform that checks every prompt and response between a company&rsquo;s staff and its AI tools, and blocks anything their role and policies don&rsquo;t allow.</p>
+      </header>
+      </div>
+
+      <dl class="cs-meta reveal">
+        <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+        <div><dt>Industry</dt><dd>Cybersecurity &middot; AI security</dd></div>
+        <div><dt>Timeline</dt><dd>Feb 2026 &ndash; Present</dd></div>
+        <div><dt>Platform</dt><dd>Web app (B2B SaaS)</dd></div>
+      </dl>
+
+      <div class="cs-body">
+        <nav class="cs-toc" aria-label="Case study sections">
+          <p class="eyebrow">On this page</p>
+          <ol>
+            <li><a href="#industry">Industry</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#role">What I Did</a></li>
+            <li><a href="#principles">Design Principles</a></li>
+          </ol>
+        </nav>
+
+        <div class="cs-content">
+          <section id="industry" class="cs-sec reveal">
+            <p class="eyebrow">Industry</p>
+            <h2>AI Security for Businesses</h2>
+            <p>This is cybersecurity for the age of AI tools. The platform is B2B SaaS: companies use it to control how their staff use AI, and managed security providers use it to look after many companies at once.</p>
+          </section>
+
+          <section id="problem" class="cs-sec reveal">
+            <p class="eyebrow">Problem</p>
+            <h2>Staff Paste Private Data into AI</h2>
+            <p>Staff paste whatever gets the job done into AI tools: client details, contracts, internal numbers, source code. Four gaps made that a risk.</p>
+            <div class="iboxes fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" /> <path d="m9 16 3-3 3 3" /></svg></span><b>Data goes in freely</b><p>Client and company data reaches AI tools with every prompt.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15H6a4 4 0 0 0-4 4v2" /> <path d="m14.305 16.53.923-.382" /> <path d="m15.228 13.852-.923-.383" /> <path d="m16.852 12.228-.383-.923" /> <path d="m16.852 17.772-.383.924" /> <path d="m19.148 12.228.383-.923" /> <path d="m19.53 18.696-.382-.924" /> <path d="m20.772 13.852.924-.383" /> <path d="m20.772 16.148.924.383" /> <circle cx="18" cy="15" r="3" /> <circle cx="9" cy="7" r="4" /></svg></span><b>No idea who is asking</b><p>AI tools treat an intern and a finance lead the same.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg></span><b>No company policies</b><p>Nothing decides what to allow, block or deny.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /></svg></span><b>No visibility</b><p>Security teams can&rsquo;t see what was shared, or by whom.</p></div></div>
+          </section>
+
+          <section id="solution" class="cs-sec reveal">
+            <p class="eyebrow">Solution</p>
+            <h2>A Filter Between Staff and AI</h2>
+            <p>Every prompt, and every response coming back, passes through the firewall. It checks who is asking, which rules apply to them, and what the text contains, then decides.</p>
+            <figure class="fw-panel fw-hub fw-live" aria-label="Diagram: prompts and responses pass through the firewall, which checks role, policies and detection, then allows, blocks and logs">
+              <div class="fw-tick" aria-hidden="true"><span class="fw-tk-l">Prompt</span><span class="fw-tk-t"></span><span class="fw-tk-r"></span></div><i class="fw-dot" aria-hidden="true"></i>
+              <div class="fw-col fw-in">
+                <div class="fw-node "><span class="fw-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></svg></span><span>Employee prompt</span></div>
+                <div class="fw-node "><span class="fw-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg></span><span>AI response</span></div>
+              </div>
+              <div class="fw-engine">
+                <p class="fw-engine-h"><span class="fw-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></span>AI firewall</p>
+                <ol class="fw-chain">
+                  <li><span>1</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0" /> <path d="M16 10h2" /> <path d="M16 14h2" /> <circle cx="9" cy="12" r="3" /> <rect x="2" y="5" width="20" height="14" rx="2" /></svg>Role check</li>
+                  <li><span>2</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg>Policies &amp; rules</li>
+                  <li><span>3</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="1" /> <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></svg>Detection</li>
+                </ol>
+              </div>
+              <div class="fw-col fw-out">
+                <div class="fw-node ok"><span class="fw-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg></span><span>Allowed</span></div>
+                <div class="fw-node no"><span class="fw-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M4.929 4.929 19.07 19.071" /></svg></span><span>Blocked</span></div>
+                <div class="fw-node "><span class="fw-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></svg></span><span>Logged for SOC analysts</span></div>
+              </div>
+              <div class="fw-cats">
+                <p>Detection categories</p>
+                <ul>
+                  <li style="--c:#ff8a3d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /> <path d="M14 13.12c0 2.38 0 6.38-1 8.88" /> <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /> <path d="M2 12a10 10 0 0 1 18-6" /> <path d="M2 16h.01" /> <path d="M21.8 16c.2-2 .131-5.354 0-6" /> <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /> <path d="M8.65 22c.21-.66.45-1.32.57-2" /> <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg>PII</li>
+                  <li style="--c:#e9b949"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M9 17v-2a2 2 0 0 0-4 0v2" /> <rect width="8" height="5" x="3" y="17" rx="1" /></svg>Sensitive information</li>
+                  <li style="--c:#f0616d"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>Toxicity</li>
+                  <li style="--c:#6ea8fe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8" /> <path d="M5 16.75A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742" /> <path d="m9 16 3-3 3 3" /></svg>Data exfiltration</li>
+                  <li class="fw-more">and more</li>
+                </ul>
+              </div>
+            </figure>
+            <p class="fw-note">Policies are built on compliance frameworks, each policy holds rules, and rules can differ by role.</p>
+          </section>
+
+          <section id="role" class="cs-sec reveal">
+            <p class="eyebrow">What I Did</p>
+            <h2>Learning the Domain, Then Designing for It</h2>
+            <p>Security was a new domain for me, so I learned it before designing for it. The designer should know the product best.</p>
+            <div class="iboxes fx"><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Learned the security frameworks</b><p>I studied the security and compliance frameworks that the platform&rsquo;s policies are built on, so the rules I designed match how security teams really work.</p></div><div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><b>Completed a training for the project</b><p>I did a training for this project, so I understood the domain and its language before I started designing.</p></div></div>
+          </section>
+          <section id="principles" class="cs-sec reveal">
+            <p class="eyebrow">Design Principles</p>
+            <h2>Ideas That Guided the Design</h2>
+            <div class="nbox fx"><div><span class="nbox-n">01</span><b>Always show why</b><p>Every blocked interaction shows the chain behind it: role, policy, rule and what was detected.</p></div><div><span class="nbox-n">02</span><b>Start from frameworks</b><p>Admins begin from compliance frameworks, not a blank page, then add custom rules.</p></div><div><span class="nbox-n">03</span><b>Watching and investigating are different jobs</b><p>One view spots activity as it happens; another digs into the details.</p></div><div><span class="nbox-n">04</span><b>Same patterns at every level</b><p>Every admin level shares the same layouts, so switching between them feels familiar.</p></div></div>
+          </section>
+        </div>
+      </div>
+
+      <a class="cs-next reveal" href="creditbase.html">
+        <span class="eyebrow">Next project</span>
+        <span class="cs-next-title">CreditBase AI <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </article>
+  </main>
+
+  <footer class="site-foot" id="contact">
+    <div class="container sf-bar">
+      <span class="sf-copyright">&copy; 2026 Javeria Syed</span>
+      <ul class="sf-icons">
+        <li><a href="mailto:javeriasyed12@gmail.com" aria-label="Email me" title="javeriasyed12@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></a></li>
+        <li data-link="linkedin"><a href="https://www.linkedin.com/in/javeria-syed-492702210" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+        <li data-link="behance"><a href="https://www.behance.net/javeriasyed" target="_blank" rel="noopener" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 5.2c.8 0 1.5.1 2.1.2.6.1 1.1.3 1.6.6.4.3.8.7 1 1.2.2.5.3 1.1.3 1.8 0 .8-.2 1.4-.5 1.9-.4.5-.9.9-1.6 1.3.9.3 1.6.8 2.1 1.4.5.7.7 1.5.7 2.4 0 .8-.2 1.4-.5 2-.3.6-.7 1-1.3 1.4-.5.4-1.2.6-1.9.8-.7.2-1.4.3-2.1.3H0V5.2h7.8zm-.5 5.4c.6 0 1.2-.2 1.6-.5.4-.3.6-.8.6-1.5 0-.4-.1-.7-.2-.9-.1-.2-.3-.4-.5-.6-.2-.1-.5-.2-.8-.3-.3-.1-.6-.1-1-.1H3.4v3.9h3.9zm.2 5.7c.4 0 .7 0 1-.1.3-.1.6-.2.9-.4.2-.2.4-.4.6-.7.1-.3.2-.7.2-1.1 0-.9-.2-1.5-.7-1.9-.5-.4-1.2-.6-2-.6H3.4v4.8h4.1zM16.7 16.2c.5.5 1.2.7 2.1.7.7 0 1.2-.2 1.7-.5.5-.3.7-.7.8-1h2.6c-.4 1.3-1.1 2.2-1.9 2.8-.8.6-1.9.8-3.1.8-.9 0-1.6-.1-2.3-.4-.7-.3-1.3-.7-1.7-1.2-.5-.5-.8-1.1-1.1-1.8-.3-.7-.4-1.5-.4-2.3 0-.8.1-1.5.4-2.2.3-.7.6-1.3 1.1-1.8.5-.5 1.1-.9 1.7-1.2.7-.3 1.4-.4 2.3-.4.9 0 1.7.2 2.4.5.7.4 1.2.8 1.7 1.4.4.6.8 1.3 1 2 .2.8.3 1.5.2 2.4h-7.7c0 .9.3 1.7.8 2.2zm3.4-5.6c-.4-.4-1-.6-1.8-.6-.5 0-.9.1-1.2.3-.3.2-.6.4-.8.6-.2.2-.3.5-.4.8-.1.3-.1.5-.1.7h4.8c-.1-.8-.4-1.4-.5-1.8zM15.4 6.3h6v1.5h-6z"/></svg></a></li>
+      </ul>
+    </div>
+  </footer>
+
+
+  <script src="../main.js?v=20261221c1"></script>
+  <script src="../case.js?v=20261221c1"></script>
+  <script>
+  /* the firewall diagram plays like a short loop: a prompt goes in, each check lights up, and it is allowed or blocked */
+  (function () {
+    var fig = document.querySelector('.fw-live'); if (!fig) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var Q = function (s) { return fig.querySelector(s); }, QA = function (s) { return [].slice.call(fig.querySelectorAll(s)); };
+    var ins = QA('.fw-in .fw-node'), steps = QA('.fw-chain li'), outs = QA('.fw-out .fw-node'), cats = QA('.fw-cats li');
+    var eng = Q('.fw-engine'), dot = Q('.fw-dot'), tt = Q('.fw-tk-t'), tr = Q('.fw-tk-r'), tl = Q('.fw-tk-l');
+    // sample prompts only: the names and card number are made up
+    var RUNS = [
+      { from: 0, label: 'Prompt', text: 'Summarize this week\u2019s sprint notes for the team', to: 0, hits: [], res: 'Allowed', cls: 'ok' },
+      { from: 0, label: 'Prompt', text: 'Email Jane Doe her refund to card 4111 1111 1111 1111', to: 1, hits: [0, 1], res: 'Blocked \u00b7 PII found', cls: 'no' },
+      { from: 1, label: 'Response', text: 'Here is the code, with the database password inline\u2026', to: 1, hits: [1, 3], res: 'Blocked \u00b7 Sensitive data', cls: 'no' }
+    ];
+    var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    var visible = false, running = false, k = 0;
+    function pt(el, side) {
+      var r = el.getBoundingClientRect(), f = fig.getBoundingClientRect();
+      var x = side === 'l' ? r.left : side === 'r' ? r.right : r.left + r.width / 2;
+      return [x - f.left - 5, r.top + r.height / 2 - f.top - 5];
+    }
+    var at = [0, 0];
+    function move(p, ms) {
+      var a = dot.animate([{ transform: 'translate(' + at[0] + 'px,' + at[1] + 'px)' }, { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)' }], { duration: ms, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+      at = p; return a.finished.catch(function () {});
+    }
+    function clear() {
+      QA('.is-on,.is-hit,.is-pass').forEach(function (e) { e.classList.remove('is-on', 'is-hit', 'is-pass'); });
+      tr.textContent = ''; tr.className = 'fw-tk-r'; dot.className = 'fw-dot';
+    }
+    async function type(txt) { tt.textContent = ''; for (var i = 1; i <= txt.length; i++) { tt.textContent = txt.slice(0, i); await wait(22); } }
+    async function once(R) {
+      clear(); fig.classList.add('run'); tl.textContent = R.label;
+      var src = ins[R.from]; src.classList.add('is-on');
+      await type(R.text);
+      at = pt(src, 'c'); dot.style.opacity = 1; await move(pt(src, 'r'), 260);
+      await move(pt(steps[0], 'l'), 520);
+      for (var i = 0; i < steps.length; i++) {
+        if (i) await move(pt(steps[i], 'l'), 360);
+        steps[i].classList.add('is-on'); await wait(380);
+        if (i === 2 && R.hits.length) { dot.classList.add('bad'); R.hits.forEach(function (h) { cats[h].classList.add('is-hit'); }); await wait(500); }
+        steps[i].classList.add('is-pass');
+      }
+      await move(pt(eng, 'r'), 380);
+      var dst = outs[R.to]; await move(pt(dst, 'l'), 420);
+      dst.classList.add('is-on'); dot.style.opacity = 0;
+      tr.textContent = R.res; tr.classList.add(R.cls);
+      if (R.cls === 'no') { await wait(450); outs[2].classList.add('is-on'); }
+      await wait(2300);
+    }
+    async function loop() {
+      if (running) return; running = true;
+      while (visible) { await once(RUNS[k % RUNS.length]); k++; }
+      clear(); fig.classList.remove('run'); dot.style.opacity = 0; running = false;
+    }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { visible = e.isIntersecting; if (visible) loop(); }); }, { threshold: .35 }).observe(fig);
+  })();
+  </script>
+</body>
+</html>
