@@ -2869,10 +2869,6 @@ html.dark .stk-edu span{color:rgba(239,231,223,.72)}
   .arch-stage.hit:not(.is-closed) .ac-pv{pointer-events:auto!important}
 }
 
-/* CreditBase page cursors */
-body.pc-cb,body.pc-cb *{cursor:url(assets/cursor/cb-ink.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb-ink.png) 1x,url(assets/cursor/cb-ink@2x.png) 2x) 7 6,auto!important}
-body.pc-cb .pc-hero,body.pc-cb .pc-hero *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
-html.dark body.pc-cb,html.dark body.pc-cb *{cursor:url(assets/cursor/cb.png) 7 6,auto!important;cursor:-webkit-image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important;cursor:image-set(url(assets/cursor/cb.png) 1x,url(assets/cursor/cb@2x.png) 2x) 7 6,auto!important}
 
 /* CreditBase before / after, side by side */
 .cs-sec>.cb-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
